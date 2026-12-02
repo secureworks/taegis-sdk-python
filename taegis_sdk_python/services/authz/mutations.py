@@ -66,6 +66,26 @@ class TaegisSDKAuthzMutation:
             return AuthzRole.from_dict(result.get(endpoint))
         raise GraphQLNoRowsInResultSetError("for mutation authzCustomRoleUpdate")
 
+    def authz_custom_role_migrate(
+        self, input_: AuthzCustomRoleMigrateInput
+    ) -> AuthzRole:
+        """authzCustomRoleMigrate updates the fusion migration state of an existing custom role."""
+        endpoint = "authzCustomRoleMigrate"
+
+        result = self.service.execute_mutation(
+            endpoint=endpoint,
+            variables={
+                "input": prepare_input(input_),
+            },
+            output=build_output_string(
+                AuthzRole,
+                exclude_deprecated_output=self.service.exclude_deprecated_output,
+            ),
+        )
+        if result.get(endpoint) is not None:
+            return AuthzRole.from_dict(result.get(endpoint))
+        raise GraphQLNoRowsInResultSetError("for mutation authzCustomRoleMigrate")
+
     def authz_custom_role_delete(self, id_: str) -> AuthzCustomRoleDeleteResponse:
         """authzCustomRoleDelete deletes an existing custom role."""
         endpoint = "authzCustomRoleDelete"

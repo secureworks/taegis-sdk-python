@@ -128,6 +128,31 @@ class EventUser:
 
 @dataclass_json
 @dataclass(order=True, eq=True, frozen=True)
+class QueryBoundariesInput:
+    """QueryBoundariesInput."""
+
+    earliest: Optional[str] = field(
+        default=None, metadata=config(field_name="earliest")
+    )
+    latest: Optional[str] = field(default=None, metadata=config(field_name="latest"))
+    submitted_at: Optional[str] = field(
+        default=None, metadata=config(field_name="submittedAt")
+    )
+
+
+@dataclass_json
+@dataclass(order=True, eq=True, frozen=True)
+class QueryBoundaries:
+    """QueryBoundaries."""
+
+    earliest: Optional[str] = field(
+        default=None, metadata=config(field_name="earliest")
+    )
+    latest: Optional[str] = field(default=None, metadata=config(field_name="latest"))
+
+
+@dataclass_json
+@dataclass(order=True, eq=True, frozen=True)
 class EventQueryProgress:
     """EventQueryProgress."""
 
@@ -216,6 +241,45 @@ class Field:
 
 @dataclass_json
 @dataclass(order=True, eq=True, frozen=True)
+class EventQueryResult:
+    """EventQueryResult."""
+
+    id_: Optional[str] = field(default=None, metadata=config(field_name="id"))
+    type_: Optional[str] = field(default=None, metadata=config(field_name="type"))
+    status: Optional[str] = field(default=None, metadata=config(field_name="status"))
+    reason: Optional[str] = field(default=None, metadata=config(field_name="reason"))
+    submitted: Optional[str] = field(
+        default=None, metadata=config(field_name="submitted")
+    )
+    completed: Optional[str] = field(
+        default=None, metadata=config(field_name="completed")
+    )
+    expires: Optional[str] = field(default=None, metadata=config(field_name="expires"))
+    backend: Optional[str] = field(
+        default=None,
+        metadata=config(
+            metadata={
+                "deprecated": True,
+                "deprecation_reason": "Moved to backendSource",
+            },
+            field_name="backend",
+        ),
+    )
+    facets: Optional[dict] = field(default=None, metadata=config(field_name="facets"))
+    rows: Optional[list[dict]] = field(default=None, metadata=config(field_name="rows"))
+    progress: Optional[EventQueryProgress] = field(
+        default=None, metadata=config(field_name="progress")
+    )
+    provenance: Optional[EventProvenance] = field(
+        default=None, metadata=config(field_name="provenance")
+    )
+    fields: Optional[list[Field]] = field(
+        default=None, metadata=config(field_name="fields")
+    )
+
+
+@dataclass_json
+@dataclass(order=True, eq=True, frozen=True)
 class EventQueryOptions:
     """EventQueryOptions."""
 
@@ -266,44 +330,8 @@ class EventQueryOptions:
     backend_strategy: Optional[BackendStrategy] = field(
         default=None, metadata=config(field_name="backendStrategy")
     )
-
-
-@dataclass_json
-@dataclass(order=True, eq=True, frozen=True)
-class EventQueryResult:
-    """EventQueryResult."""
-
-    id_: Optional[str] = field(default=None, metadata=config(field_name="id"))
-    type_: Optional[str] = field(default=None, metadata=config(field_name="type"))
-    status: Optional[str] = field(default=None, metadata=config(field_name="status"))
-    reason: Optional[str] = field(default=None, metadata=config(field_name="reason"))
-    submitted: Optional[str] = field(
-        default=None, metadata=config(field_name="submitted")
-    )
-    completed: Optional[str] = field(
-        default=None, metadata=config(field_name="completed")
-    )
-    expires: Optional[str] = field(default=None, metadata=config(field_name="expires"))
-    backend: Optional[str] = field(
-        default=None,
-        metadata=config(
-            metadata={
-                "deprecated": True,
-                "deprecation_reason": "Moved to backendSource",
-            },
-            field_name="backend",
-        ),
-    )
-    facets: Optional[dict] = field(default=None, metadata=config(field_name="facets"))
-    rows: Optional[list[dict]] = field(default=None, metadata=config(field_name="rows"))
-    progress: Optional[EventQueryProgress] = field(
-        default=None, metadata=config(field_name="progress")
-    )
-    provenance: Optional[EventProvenance] = field(
-        default=None, metadata=config(field_name="provenance")
-    )
-    fields: Optional[list[Field]] = field(
-        default=None, metadata=config(field_name="fields")
+    query_boundaries: Optional[QueryBoundariesInput] = field(
+        default=None, metadata=config(field_name="queryBoundaries")
     )
 
 
@@ -340,6 +368,9 @@ class EventQuery:
     )
     progress: Optional[list[EventQueryProgress]] = field(
         default=None, metadata=config(field_name="progress")
+    )
+    query_boundaries: Optional[QueryBoundaries] = field(
+        default=None, metadata=config(field_name="queryBoundaries")
     )
     user: Optional[EventUser] = field(default=None, metadata=config(field_name="user"))
 

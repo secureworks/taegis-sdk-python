@@ -30,6 +30,63 @@ class TaegisSDKRulesMutation:
     def __init__(self, service: RulesService):
         self.service = service
 
+    def save_governed_suppression_rule(
+        self, input_: GovernedSuppressionRuleSaveInput
+    ) -> Rule:
+        """Atomically save name, description, and query changes to a governed QL suppression rule."""
+        endpoint = "saveGovernedSuppressionRule"
+
+        result = self.service.execute_mutation(
+            endpoint=endpoint,
+            variables={
+                "input": prepare_input(input_),
+            },
+            output=build_output_string(
+                Rule, exclude_deprecated_output=self.service.exclude_deprecated_output
+            ),
+        )
+        if result.get(endpoint) is not None:
+            return Rule.from_dict(result.get(endpoint))
+        raise GraphQLNoRowsInResultSetError("for mutation saveGovernedSuppressionRule")
+
+    def approve_governed_suppression_rule(
+        self, input_: GovernedSuppressionRuleReviewInput
+    ) -> bool:
+        """Approve exactly the saved proposal and active comparison that the reviewer saw."""
+        endpoint = "approveGovernedSuppressionRule"
+
+        result = self.service.execute_mutation(
+            endpoint=endpoint,
+            variables={
+                "input": prepare_input(input_),
+            },
+            output="",
+        )
+        if result.get(endpoint) is not None:
+            return result.get(endpoint)
+        raise GraphQLNoRowsInResultSetError(
+            "for mutation approveGovernedSuppressionRule"
+        )
+
+    def cancel_governed_suppression_rule(
+        self, input_: GovernedSuppressionRuleReviewInput
+    ) -> bool:
+        """Cancel or reject a pending change only if the reviewed versions are still current."""
+        endpoint = "cancelGovernedSuppressionRule"
+
+        result = self.service.execute_mutation(
+            endpoint=endpoint,
+            variables={
+                "input": prepare_input(input_),
+            },
+            output="",
+        )
+        if result.get(endpoint) is not None:
+            return result.get(endpoint)
+        raise GraphQLNoRowsInResultSetError(
+            "for mutation cancelGovernedSuppressionRule"
+        )
+
     def create_custom_ql_rule(
         self, input_: RuleInput, ql_filter: RuleQLFilterInput
     ) -> Rule:

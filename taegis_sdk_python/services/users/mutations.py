@@ -107,6 +107,24 @@ class TaegisSDKUsersMutation:
             return TDRUser.from_dict(result.get(endpoint))
         raise GraphQLNoRowsInResultSetError("for mutation updateTDRUser")
 
+    def migrate_tdruser(self, input_: TDRUserMigrateInput) -> TDRUser:
+        """Migrates a Taegis user to Fusion."""
+        endpoint = "migrateTDRUser"
+
+        result = self.service.execute_mutation(
+            endpoint=endpoint,
+            variables={
+                "input": prepare_input(input_),
+            },
+            output=build_output_string(
+                TDRUser,
+                exclude_deprecated_output=self.service.exclude_deprecated_output,
+            ),
+        )
+        if result.get(endpoint) is not None:
+            return TDRUser.from_dict(result.get(endpoint))
+        raise GraphQLNoRowsInResultSetError("for mutation migrateTDRUser")
+
     def change_tdruser_email(self, id_: str, new_email_address: str) -> TDRUser:
         """Deprecated: Use currentUserChangeEmailAddress(). Change user email address."""
         endpoint = "changeTDRUserEmail"

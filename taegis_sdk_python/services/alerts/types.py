@@ -3312,6 +3312,7 @@ class Alert2:
     suppressed: Optional[bool] = field(
         default=None, metadata=config(field_name="suppressed")
     )
+    is_mdr: Optional[bool] = field(default=None, metadata=config(field_name="is_mdr"))
     resolution_reason: Optional[str] = field(
         default=None, metadata=config(field_name="resolution_reason")
     )

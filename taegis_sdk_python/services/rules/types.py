@@ -176,6 +176,13 @@ class RuleResolutionStatus(str, Enum):
     SUPPRESSED = "SUPPRESSED"
 
 
+class GovernedSuppressionRuleTarget(str, Enum):
+    """GovernedSuppressionRuleTarget."""
+
+    ACTIVE = "ACTIVE"
+    REVIEW = "REVIEW"
+
+
 class RuleQueryKind(str, Enum):
     """RuleQueryKind."""
 
@@ -276,6 +283,32 @@ class RuleRedQLFilterTestInput:
     )
     field_value: Optional[str] = field(
         default=None, metadata=config(field_name="fieldValue")
+    )
+
+
+@dataclass_json
+@dataclass(order=True, eq=True, frozen=True)
+class GovernedSuppressionRuleChanges:
+    """GovernedSuppressionRuleChanges."""
+
+    name: Optional[str] = field(default=None, metadata=config(field_name="name"))
+    description: Optional[str] = field(
+        default=None, metadata=config(field_name="description")
+    )
+    query: Optional[str] = field(default=None, metadata=config(field_name="query"))
+
+
+@dataclass_json
+@dataclass(order=True, eq=True, frozen=True)
+class GovernedSuppressionRuleReviewInput:
+    """GovernedSuppressionRuleReviewInput."""
+
+    rule_id: Optional[str] = field(default=None, metadata=config(field_name="ruleID"))
+    expected_active_version: Optional[str] = field(
+        default=None, metadata=config(field_name="expectedActiveVersion")
+    )
+    expected_review_version: Optional[str] = field(
+        default=None, metadata=config(field_name="expectedReviewVersion")
     )
 
 
@@ -694,6 +727,31 @@ class RuleRedQLFilterInput:
 
 @dataclass_json
 @dataclass(order=True, eq=True, frozen=True)
+class GovernedSuppressionRuleSaveInput:
+    """GovernedSuppressionRuleSaveInput."""
+
+    rule_id: Optional[str] = field(default=None, metadata=config(field_name="ruleID"))
+    expected_active_version: Optional[str] = field(
+        default=None, metadata=config(field_name="expectedActiveVersion")
+    )
+    expected_review_version: Optional[str] = field(
+        default=None, metadata=config(field_name="expectedReviewVersion")
+    )
+    target: Optional[Union[GovernedSuppressionRuleTarget, TaegisEnum]] = field(
+        default=None,
+        metadata=config(
+            encoder=encode_enum,
+            decoder=lambda x: decode_enum(GovernedSuppressionRuleTarget, x),
+            field_name="target",
+        ),
+    )
+    changes: Optional[GovernedSuppressionRuleChanges] = field(
+        default=None, metadata=config(field_name="changes")
+    )
+
+
+@dataclass_json
+@dataclass(order=True, eq=True, frozen=True)
 class RuleTestMatchStep:
     """RuleTestMatchStep."""
 
@@ -1003,6 +1061,18 @@ class Rule:
     )
     pending_ql_filter_query: Optional[str] = field(
         default=None, metadata=config(field_name="pendingQLFilterQuery")
+    )
+    pending_name: Optional[str] = field(
+        default=None, metadata=config(field_name="pendingName")
+    )
+    pending_description: Optional[str] = field(
+        default=None, metadata=config(field_name="pendingDescription")
+    )
+    active_version: Optional[str] = field(
+        default=None, metadata=config(field_name="activeVersion")
+    )
+    review_version: Optional[str] = field(
+        default=None, metadata=config(field_name="reviewVersion")
     )
     enabled: Optional[bool] = field(default=None, metadata=config(field_name="enabled"))
     aggressive_threat_detection: Optional[bool] = field(

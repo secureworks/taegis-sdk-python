@@ -18,6 +18,14 @@ from taegis_sdk_python._consts import TaegisEnum
 from taegis_sdk_python.utils import encode_enum, decode_enum
 
 
+class AuthzRoleMigrationState(str, Enum):
+    """AuthzRoleMigrationState."""
+
+    TAEGIS_OWNED = "TAEGIS_OWNED"
+    MIGRATED_TO_CENTRAL = "MIGRATED_TO_CENTRAL"
+    CENTRAL_OWNED = "CENTRAL_OWNED"
+
+
 class Effect(str, Enum):
     """Effect."""
 
@@ -45,6 +53,7 @@ class AuthzRequestPermissionAction(str, Enum):
     CREATE = "create"
     UPDATE = "update"
     DELETE = "delete"
+    MIGRATE = "migrate"
 
 
 class AuthzSupportedFeatureTarget(str, Enum):
@@ -296,6 +305,22 @@ class AuthzCustomRoleCreateInput:
 
 @dataclass_json
 @dataclass(order=True, eq=True, frozen=True)
+class AuthzCustomRoleMigrateInput:
+    """AuthzCustomRoleMigrateInput."""
+
+    id_: Optional[str] = field(default=None, metadata=config(field_name="id"))
+    migration_state: Optional[Union[AuthzRoleMigrationState, TaegisEnum]] = field(
+        default=None,
+        metadata=config(
+            encoder=encode_enum,
+            decoder=lambda x: decode_enum(AuthzRoleMigrationState, x),
+            field_name="migrationState",
+        ),
+    )
+
+
+@dataclass_json
+@dataclass(order=True, eq=True, frozen=True)
 class AuthzUpdateSupportedFeatureStateInput:
     """AuthzUpdateSupportedFeatureStateInput."""
 
@@ -475,6 +500,14 @@ class AuthzRole:
     )
     updated_by_subject: Optional[Subject] = field(
         default=None, metadata=config(field_name="updatedBySubject")
+    )
+    migration_state: Optional[Union[AuthzRoleMigrationState, TaegisEnum]] = field(
+        default=None,
+        metadata=config(
+            encoder=encode_enum,
+            decoder=lambda x: decode_enum(AuthzRoleMigrationState, x),
+            field_name="migrationState",
+        ),
     )
 
 

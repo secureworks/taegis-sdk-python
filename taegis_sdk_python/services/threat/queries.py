@@ -301,6 +301,24 @@ class TaegisSDKThreatQuery:
             )
         raise GraphQLNoRowsInResultSetError("for query threatIdentities")
 
+    def threat_group(self, input_: str) -> ThreatGroup:
+        """Gets a threat group by `ID` (name of Threat Group). Returns null if no group is found."""
+        endpoint = "threatGroup"
+
+        result = self.service.execute_query(
+            endpoint=endpoint,
+            variables={
+                "input": prepare_input(input_),
+            },
+            output=build_output_string(
+                ThreatGroup,
+                exclude_deprecated_output=self.service.exclude_deprecated_output,
+            ),
+        )
+        if result.get(endpoint) is not None:
+            return ThreatGroup.from_dict(result.get(endpoint))
+        raise GraphQLNoRowsInResultSetError("for query threatGroup")
+
     def threat_vid_intelligence(self, vid: str) -> ThreatVidIntelligence:
         """Retrieves all intelligence associated with a `VID`."""
         endpoint = "threatVidIntelligence"
@@ -362,7 +380,7 @@ class TaegisSDKThreatQuery:
         raise GraphQLNoRowsInResultSetError("for query threatRuleVidIntelligence")
 
     def threat_malware_intelligence(self, id_: str) -> ThreatMalwareIntelligence:
-        """Retrieves all intelligence associated with a malware."""
+        """Retrieves all intelligence associated with a malware. Query using the case-sensitive ID (Name) of the Malware."""
         endpoint = "threatMalwareIntelligence"
 
         result = self.service.execute_query(

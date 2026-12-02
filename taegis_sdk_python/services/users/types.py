@@ -45,6 +45,7 @@ class UsersAuthzAction(str, Enum):
     REGISTER_USER = "registerUser"
     CREATE_PRE_REGISTERED_USER = "createPreRegisteredUser"
     RESET_MFA = "resetMFA"
+    MIGRATE = "migrate"
 
 
 class GraphQLQueryType(str, Enum):
@@ -247,6 +248,14 @@ class TDRUserRoleAssignmentInput:
     expires_at: Optional[str] = field(
         default=None, metadata=config(field_name="expires_at")
     )
+
+
+@dataclass_json
+@dataclass(order=True, eq=True, frozen=True)
+class TDRUserMigrateInput:
+    """TDRUserMigrateInput."""
+
+    id_: Optional[str] = field(default=None, metadata=config(field_name="id"))
 
 
 @dataclass_json

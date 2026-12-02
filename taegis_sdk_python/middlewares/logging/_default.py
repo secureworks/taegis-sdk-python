@@ -27,5 +27,6 @@ async def headers_logging_middleware(
     log.debug(f"Request Headers: {headers}")
     resp = await handler(req)
     headers = scrub_dict(resp.headers)
+    log.debug(f"Response Status: {resp.status}")
     log.debug(f"Response Headers: {headers}")
     return resp
