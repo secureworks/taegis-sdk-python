@@ -8,7 +8,7 @@ import os
 import threading
 import warnings
 from time import time
-from typing import Any, Optional, Union
+from typing import Any
 
 from oauthlib.oauth2 import BackendApplicationClient
 from requests import HTTPError, post
@@ -61,7 +61,7 @@ def check_username(
     return response.json()
 
 
-def get_oauth_from_env(environment: str) -> tuple[Optional[str], Optional[str]]:
+def get_oauth_from_env(environment: str) -> tuple[str | None, str | None]:
     """
     Retrieve CLIENT_ID and CLIENT_SECRET credentials from environment.
 
@@ -129,7 +129,7 @@ def get_token(environment: str, request_url: str) -> str:  # pragma: no cover
     return access_token
 
 
-def get_cached_token(env: str) -> Union[str, None]:  # pragma: no cover
+def get_cached_token(env: str) -> str | None:  # pragma: no cover
     """Get cached token from config file."""
     config = get_config()
 
@@ -188,7 +188,7 @@ def get_token_by_oauth(
 
 def get_token_by_device_code_authorization(
     request_url: str,
-) -> Union[str, None]:  # pragma: no cover
+) -> str | None:  # pragma: no cover
     """Get a user token via Device Code authorization.
 
     Parameters

@@ -7,7 +7,6 @@
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Optional
 
 from dataclasses_json import config, dataclass_json
 
@@ -35,7 +34,7 @@ class QLSortFieldInput(str, Enum):
 class Subject:
     """Subject."""
 
-    id: Optional[str] = field(default=None, metadata=config(field_name="id"))
+    id: str | None = field(default=None, metadata=config(field_name="id"))
 
 
 @dataclass_json
@@ -43,7 +42,7 @@ class Subject:
 class Search:
     """Search."""
 
-    query_id: Optional[str] = field(default=None, metadata=config(field_name="queryId"))
+    query_id: str | None = field(default=None, metadata=config(field_name="queryId"))
 
 
 @dataclass_json
@@ -51,10 +50,10 @@ class Search:
 class DeleteQLQueriesResults:
     """DeleteQLQueriesResults."""
 
-    deleted_count: Optional[int] = field(
+    deleted_count: int | None = field(
         default=None, metadata=config(field_name="deletedCount")
     )
-    error: Optional[str] = field(default=None, metadata=config(field_name="error"))
+    error: str | None = field(default=None, metadata=config(field_name="error"))
 
 
 @dataclass_json
@@ -62,16 +61,16 @@ class DeleteQLQueriesResults:
 class PageInfo:
     """PageInfo."""
 
-    end_cursor: Optional[str] = field(
+    end_cursor: str | None = field(
         default=None, metadata=config(field_name="endCursor")
     )
-    has_next_page: Optional[bool] = field(
+    has_next_page: bool | None = field(
         default=None, metadata=config(field_name="hasNextPage")
     )
-    start_cursor: Optional[str] = field(
+    start_cursor: str | None = field(
         default=None, metadata=config(field_name="startCursor")
     )
-    has_previous_page: Optional[bool] = field(
+    has_previous_page: bool | None = field(
         default=None, metadata=config(field_name="hasPreviousPage")
     )
 
@@ -81,15 +80,11 @@ class PageInfo:
 class CreateQLQuery:
     """CreateQLQuery."""
 
-    raw_query: Optional[str] = field(
-        default=None, metadata=config(field_name="rawQuery")
-    )
-    caller_name: Optional[str] = field(
+    raw_query: str | None = field(default=None, metadata=config(field_name="rawQuery"))
+    caller_name: str | None = field(
         default=None, metadata=config(field_name="callerName")
     )
-    metadata: Optional[dict] = field(
-        default=None, metadata=config(field_name="metadata")
-    )
+    metadata: dict | None = field(default=None, metadata=config(field_name="metadata"))
 
 
 @dataclass_json
@@ -97,16 +92,12 @@ class CreateQLQuery:
 class CreateSavedQLQuery:
     """CreateSavedQLQuery."""
 
-    name: Optional[str] = field(default=None, metadata=config(field_name="name"))
-    raw_query: Optional[str] = field(
-        default=None, metadata=config(field_name="rawQuery")
-    )
-    caller_name: Optional[str] = field(
+    name: str | None = field(default=None, metadata=config(field_name="name"))
+    raw_query: str | None = field(default=None, metadata=config(field_name="rawQuery"))
+    caller_name: str | None = field(
         default=None, metadata=config(field_name="callerName")
     )
-    metadata: Optional[dict] = field(
-        default=None, metadata=config(field_name="metadata")
-    )
+    metadata: dict | None = field(default=None, metadata=config(field_name="metadata"))
 
 
 @dataclass_json
@@ -114,7 +105,7 @@ class CreateSavedQLQuery:
 class QLQueriesInput:
     """QLQueriesInput."""
 
-    rns: Optional[list[str]] = field(default=None, metadata=config(field_name="rns"))
+    rns: list[str] | None = field(default=None, metadata=config(field_name="rns"))
 
 
 @dataclass_json
@@ -122,18 +113,14 @@ class QLQueriesInput:
 class UpdateSavedQLQueryInput:
     """UpdateSavedQLQueryInput."""
 
-    rn: Optional[str] = field(default=None, metadata=config(field_name="rn"))
-    name: Optional[str] = field(default=None, metadata=config(field_name="name"))
-    raw_query: Optional[str] = field(
-        default=None, metadata=config(field_name="rawQuery")
-    )
-    caller_name: Optional[str] = field(
+    rn: str | None = field(default=None, metadata=config(field_name="rn"))
+    name: str | None = field(default=None, metadata=config(field_name="name"))
+    raw_query: str | None = field(default=None, metadata=config(field_name="rawQuery"))
+    caller_name: str | None = field(
         default=None, metadata=config(field_name="callerName")
     )
-    metadata: Optional[dict] = field(
-        default=None, metadata=config(field_name="metadata")
-    )
-    tenants: Optional[list[str]] = field(
+    metadata: dict | None = field(default=None, metadata=config(field_name="metadata"))
+    tenants: list[str] | None = field(
         default=None, metadata=config(field_name="tenants")
     )
 
@@ -143,7 +130,7 @@ class UpdateSavedQLQueryInput:
 class DeleteQLQueriesInput:
     """DeleteQLQueriesInput."""
 
-    rns: Optional[list[str]] = field(default=None, metadata=config(field_name="rns"))
+    rns: list[str] | None = field(default=None, metadata=config(field_name="rns"))
 
 
 @dataclass_json
@@ -151,35 +138,33 @@ class DeleteQLQueriesInput:
 class QueryFilters:
     """QueryFilters."""
 
-    created_after: Optional[str] = field(
+    created_after: str | None = field(
         default=None, metadata=config(field_name="createdAfter")
     )
-    created_before: Optional[str] = field(
+    created_before: str | None = field(
         default=None, metadata=config(field_name="createdBefore")
     )
-    user_email: Optional[str] = field(
+    user_email: str | None = field(
         default=None, metadata=config(field_name="userEmail")
     )
-    user_email_matches: Optional[str] = field(
+    user_email_matches: str | None = field(
         default=None, metadata=config(field_name="userEmailMatches")
     )
-    tenant: Optional[str] = field(default=None, metadata=config(field_name="tenant"))
-    user_id: Optional[str] = field(default=None, metadata=config(field_name="userId"))
-    raw_query_matches: Optional[str] = field(
+    tenant: str | None = field(default=None, metadata=config(field_name="tenant"))
+    user_id: str | None = field(default=None, metadata=config(field_name="userId"))
+    raw_query_matches: str | None = field(
         default=None, metadata=config(field_name="rawQueryMatches")
     )
-    query_name_matches: Optional[str] = field(
+    query_name_matches: str | None = field(
         default=None, metadata=config(field_name="queryNameMatches")
     )
-    any_field_match: Optional[str] = field(
+    any_field_match: str | None = field(
         default=None, metadata=config(field_name="anyFieldMatch")
     )
-    caller_name: Optional[str] = field(
+    caller_name: str | None = field(
         default=None, metadata=config(field_name="callerName")
     )
-    metadata: Optional[dict] = field(
-        default=None, metadata=config(field_name="metadata")
-    )
+    metadata: dict | None = field(default=None, metadata=config(field_name="metadata"))
 
 
 @dataclass_json
@@ -187,27 +172,23 @@ class QueryFilters:
 class SavedQLQuery:
     """SavedQLQuery."""
 
-    rn: Optional[str] = field(default=None, metadata=config(field_name="rn"))
-    name: Optional[str] = field(default=None, metadata=config(field_name="name"))
-    raw_query: Optional[str] = field(
-        default=None, metadata=config(field_name="rawQuery")
-    )
-    caller_name: Optional[str] = field(
+    rn: str | None = field(default=None, metadata=config(field_name="rn"))
+    name: str | None = field(default=None, metadata=config(field_name="name"))
+    raw_query: str | None = field(default=None, metadata=config(field_name="rawQuery"))
+    caller_name: str | None = field(
         default=None, metadata=config(field_name="callerName")
     )
-    metadata: Optional[dict] = field(
-        default=None, metadata=config(field_name="metadata")
-    )
-    tenant_ids: Optional[list[str]] = field(
+    metadata: dict | None = field(default=None, metadata=config(field_name="metadata"))
+    tenant_ids: list[str] | None = field(
         default=None, metadata=config(field_name="tenantIds")
     )
-    created_at: Optional[str] = field(
+    created_at: str | None = field(
         default=None, metadata=config(field_name="createdAt")
     )
-    updated_at: Optional[str] = field(
+    updated_at: str | None = field(
         default=None, metadata=config(field_name="updatedAt")
     )
-    user: Optional[Subject] = field(default=None, metadata=config(field_name="user"))
+    user: Subject | None = field(default=None, metadata=config(field_name="user"))
 
 
 @dataclass_json
@@ -215,8 +196,8 @@ class SavedQLQuery:
 class SavedQLQueriesResults:
     """SavedQLQueriesResults."""
 
-    error: Optional[str] = field(default=None, metadata=config(field_name="error"))
-    queries: Optional[list[SavedQLQuery]] = field(
+    error: str | None = field(default=None, metadata=config(field_name="error"))
+    queries: list[SavedQLQuery] | None = field(
         default=None, metadata=config(field_name="queries")
     )
 
@@ -226,10 +207,10 @@ class SavedQLQueriesResults:
 class CreateSavedQLQueryInput:
     """CreateSavedQLQueryInput."""
 
-    tenants: Optional[list[str]] = field(
+    tenants: list[str] | None = field(
         default=None, metadata=config(field_name="tenants")
     )
-    ql_query: Optional[CreateSavedQLQuery] = field(
+    ql_query: CreateSavedQLQuery | None = field(
         default=None, metadata=config(field_name="qlQuery")
     )
 
@@ -239,10 +220,10 @@ class CreateSavedQLQueryInput:
 class AddQLQueryToHistoryInput:
     """AddQLQueryToHistoryInput."""
 
-    run_in_tenants: Optional[list[str]] = field(
+    run_in_tenants: list[str] | None = field(
         default=None, metadata=config(field_name="runInTenants")
     )
-    ql_query: Optional[CreateQLQuery] = field(
+    ql_query: CreateQLQuery | None = field(
         default=None, metadata=config(field_name="qlQuery")
     )
 
@@ -252,33 +233,27 @@ class AddQLQueryToHistoryInput:
 class QLQuery:
     """QLQuery."""
 
-    rn: Optional[str] = field(default=None, metadata=config(field_name="rn"))
-    raw_query: Optional[str] = field(
-        default=None, metadata=config(field_name="rawQuery")
-    )
-    caller_name: Optional[str] = field(
+    rn: str | None = field(default=None, metadata=config(field_name="rn"))
+    raw_query: str | None = field(default=None, metadata=config(field_name="rawQuery"))
+    caller_name: str | None = field(
         default=None, metadata=config(field_name="callerName")
     )
-    saved_name: Optional[str] = field(
+    saved_name: str | None = field(
         default=None, metadata=config(field_name="savedName")
     )
-    is_saved: Optional[bool] = field(
-        default=None, metadata=config(field_name="isSaved")
-    )
-    metadata: Optional[dict] = field(
-        default=None, metadata=config(field_name="metadata")
-    )
-    tenant_ids: Optional[list[str]] = field(
+    is_saved: bool | None = field(default=None, metadata=config(field_name="isSaved"))
+    metadata: dict | None = field(default=None, metadata=config(field_name="metadata"))
+    tenant_ids: list[str] | None = field(
         default=None, metadata=config(field_name="tenantIds")
     )
-    created_at: Optional[str] = field(
+    created_at: str | None = field(
         default=None, metadata=config(field_name="createdAt")
     )
-    updated_at: Optional[str] = field(
+    updated_at: str | None = field(
         default=None, metadata=config(field_name="updatedAt")
     )
-    status: Optional[Search] = field(default=None, metadata=config(field_name="status"))
-    user: Optional[Subject] = field(default=None, metadata=config(field_name="user"))
+    status: Search | None = field(default=None, metadata=config(field_name="status"))
+    user: Subject | None = field(default=None, metadata=config(field_name="user"))
 
 
 @dataclass_json
@@ -286,13 +261,13 @@ class QLQuery:
 class ListQLQueriesResults:
     """ListQLQueriesResults."""
 
-    total_records: Optional[int] = field(
+    total_records: int | None = field(
         default=None, metadata=config(field_name="totalRecords")
     )
-    queries: Optional[list[QLQuery]] = field(
+    queries: list[QLQuery] | None = field(
         default=None, metadata=config(field_name="queries")
     )
-    page_info: Optional[PageInfo] = field(
+    page_info: PageInfo | None = field(
         default=None, metadata=config(field_name="pageInfo")
     )
 
@@ -302,13 +277,13 @@ class ListQLQueriesResults:
 class ListSavedQLQueriesResults:
     """ListSavedQLQueriesResults."""
 
-    total_records: Optional[int] = field(
+    total_records: int | None = field(
         default=None, metadata=config(field_name="totalRecords")
     )
-    queries: Optional[list[SavedQLQuery]] = field(
+    queries: list[SavedQLQuery] | None = field(
         default=None, metadata=config(field_name="queries")
     )
-    page_info: Optional[PageInfo] = field(
+    page_info: PageInfo | None = field(
         default=None, metadata=config(field_name="pageInfo")
     )
 
@@ -318,10 +293,10 @@ class ListSavedQLQueriesResults:
 class QuerySort:
     """QuerySort."""
 
-    field_: Optional[QLSortFieldInput] = field(
+    field_: QLSortFieldInput | None = field(
         default=None, metadata=config(field_name="field")
     )
-    order: Optional[QLSortOrderInput] = field(
+    order: QLSortOrderInput | None = field(
         default=None, metadata=config(field_name="order")
     )
 
@@ -331,8 +306,8 @@ class QuerySort:
 class QLQueriesResults:
     """QLQueriesResults."""
 
-    error: Optional[str] = field(default=None, metadata=config(field_name="error"))
-    queries: Optional[list[QLQuery]] = field(
+    error: str | None = field(default=None, metadata=config(field_name="error"))
+    queries: list[QLQuery] | None = field(
         default=None, metadata=config(field_name="queries")
     )
 
@@ -342,13 +317,13 @@ class QLQueriesResults:
 class ListQLQueriesInput:
     """ListQLQueriesInput."""
 
-    first: Optional[int] = field(default=None, metadata=config(field_name="first"))
-    after: Optional[str] = field(default=None, metadata=config(field_name="after"))
-    last: Optional[int] = field(default=None, metadata=config(field_name="last"))
-    before: Optional[str] = field(default=None, metadata=config(field_name="before"))
-    filters: Optional[QueryFilters] = field(
+    first: int | None = field(default=None, metadata=config(field_name="first"))
+    after: str | None = field(default=None, metadata=config(field_name="after"))
+    last: int | None = field(default=None, metadata=config(field_name="last"))
+    before: str | None = field(default=None, metadata=config(field_name="before"))
+    filters: QueryFilters | None = field(
         default=None, metadata=config(field_name="filters")
     )
-    sort_by: Optional[list[QuerySort]] = field(
+    sort_by: list[QuerySort] | None = field(
         default=None, metadata=config(field_name="sortBy")
     )

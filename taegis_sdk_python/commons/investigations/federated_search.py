@@ -2,8 +2,8 @@
 
 import logging
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable, Optional
 
 from dataclasses_json import config, dataclass_json
 from taegis_magic.core.utils import remove_output_node
@@ -30,17 +30,25 @@ log = logging.getLogger(__name__)
 class TaegisCommonsInvestigationV2(InvestigationV2):
     """TaegisCommonsInvestigationV2"""
 
-    contributor_subjects: Optional[list[FederatedSubject]] = field(
-        default=None, metadata=config(field_name="contributorSubjects")
+    contributor_subjects: list[FederatedSubject] | None = (
+        field(
+            default=None, metadata=config(field_name="contributorSubjects")
+        )
     )
-    assignee_subject: Optional[FederatedSubject] = field(
-        default=None, metadata=config(field_name="assigneeSubject")
+    assignee_subject: FederatedSubject | None = (
+        field(
+            default=None, metadata=config(field_name="assigneeSubject")
+        )
     )
-    created_by_subject: Optional[FederatedSubject] = field(
-        default=None, metadata=config(field_name="createdBySubject")
+    created_by_subject: FederatedSubject | None = (
+        field(
+            default=None, metadata=config(field_name="createdBySubject")
+        )
     )
-    updated_by_subject: Optional[FederatedSubject] = field(
-        default=None, metadata=config(field_name="updatedBySubject")
+    updated_by_subject: FederatedSubject | None = (
+        field(
+            default=None, metadata=config(field_name="updatedBySubject")
+        )
     )
 
 
@@ -49,8 +57,10 @@ class TaegisCommonsInvestigationV2(InvestigationV2):
 class TaegisCommonsInvestigationsV2(InvestigationsV2):
     """TaegisCommonsInvestigationsV2"""
 
-    investigations: list[TaegisCommonsInvestigationV2] = field(
-        default_factory=list, metadata=config(field_name="investigations")
+    investigations: list[TaegisCommonsInvestigationV2] = (
+        field(
+            default_factory=list, metadata=config(field_name="investigations")
+        )
     )
 
 
@@ -156,7 +166,7 @@ def investigations_federated_search(
     # endfix
 
     while (
-        sum_results := sum(len(result.investigations) for result in results)
+        sum_results := sum(len(result.investigations or []) for result in results)
     ) < limit:
         page += 1
 

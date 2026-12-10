@@ -1,8 +1,9 @@
 """Parse and execute delimiter-separated Taegis query work items."""
 
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
-from typing import Callable, Optional, TypeVar
+from typing import TypeVar
 
 ResultT = TypeVar("ResultT")
 QueryCallable = Callable[[str], ResultT]
@@ -24,7 +25,7 @@ def parse_delimited_queries(value: str) -> list[str]:
 def execute_queries(
     items: list[str],
     query: QueryCallable[ResultT],
-    max_workers: Optional[int] = None,
+    max_workers: int | None = None,
     error_handling: str = "propagate",
 ) -> tuple[list[ResultT], list[QueryError]]:
     """Execute query work items concurrently with selectable error handling."""
@@ -60,7 +61,7 @@ def execute_queries(
 def execute_delimited_queries(
     value: str,
     query: QueryCallable[ResultT],
-    max_workers: Optional[int] = None,
+    max_workers: int | None = None,
     error_handling: str = "propagate",
 ) -> tuple[list[ResultT], list[QueryError]]:
     """Parse and concurrently execute delimiter-separated query items."""

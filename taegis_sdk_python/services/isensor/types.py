@@ -7,7 +7,6 @@
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Optional, Union
 
 from dataclasses_json import config, dataclass_json
 
@@ -149,12 +148,12 @@ class NdrEventDeviceStatus(str, Enum):
 class IsensorJobLogs:
     """IsensorJobLogs."""
 
-    id: Optional[str] = field(default=None, metadata=config(field_name="id"))
-    text: Optional[str] = field(default=None, metadata=config(field_name="text"))
-    time_stamp: Optional[str] = field(
+    id: str | None = field(default=None, metadata=config(field_name="id"))
+    text: str | None = field(default=None, metadata=config(field_name="text"))
+    time_stamp: str | None = field(
         default=None, metadata=config(field_name="timeStamp")
     )
-    more_entries: Optional[bool] = field(
+    more_entries: bool | None = field(
         default=None, metadata=config(field_name="moreEntries")
     )
 
@@ -164,20 +163,16 @@ class IsensorJobLogs:
 class IsensorFirewallRuleInput:
     """IsensorFirewallRuleInput."""
 
-    src_addr: Optional[str] = field(default=None, metadata=config(field_name="srcAddr"))
-    dst_addr: Optional[str] = field(default=None, metadata=config(field_name="dstAddr"))
-    src_port: Optional[str] = field(default=None, metadata=config(field_name="srcPort"))
-    dst_port: Optional[str] = field(default=None, metadata=config(field_name="dstPort"))
-    protocol: Optional[str] = field(
-        default=None, metadata=config(field_name="protocol")
-    )
-    end_date: Optional[str] = field(default=None, metadata=config(field_name="endDate"))
-    start_date: Optional[str] = field(
+    src_addr: str | None = field(default=None, metadata=config(field_name="srcAddr"))
+    dst_addr: str | None = field(default=None, metadata=config(field_name="dstAddr"))
+    src_port: str | None = field(default=None, metadata=config(field_name="srcPort"))
+    dst_port: str | None = field(default=None, metadata=config(field_name="dstPort"))
+    protocol: str | None = field(default=None, metadata=config(field_name="protocol"))
+    end_date: str | None = field(default=None, metadata=config(field_name="endDate"))
+    start_date: str | None = field(
         default=None, metadata=config(field_name="startDate")
     )
-    optional: Optional[str] = field(
-        default=None, metadata=config(field_name="optional")
-    )
+    optional: str | None = field(default=None, metadata=config(field_name="optional"))
 
 
 @dataclass_json
@@ -185,7 +180,7 @@ class IsensorFirewallRuleInput:
 class IsensorDeployCustomizationsPayload:
     """IsensorDeployCustomizationsPayload."""
 
-    job_name: Optional[str] = field(default=None, metadata=config(field_name="jobName"))
+    job_name: str | None = field(default=None, metadata=config(field_name="jobName"))
 
 
 @dataclass_json
@@ -193,9 +188,7 @@ class IsensorDeployCustomizationsPayload:
 class ISensorArtifact:
     """ISensorArtifact."""
 
-    location: Optional[str] = field(
-        default=None, metadata=config(field_name="location")
-    )
+    location: str | None = field(default=None, metadata=config(field_name="location"))
 
 
 @dataclass_json
@@ -203,10 +196,10 @@ class ISensorArtifact:
 class IsensorRuleVariableCustomizationsInput:
     """IsensorRuleVariableCustomizationsInput."""
 
-    rule_variable_name: Optional[str] = field(
+    rule_variable_name: str | None = field(
         default=None, metadata=config(field_name="ruleVariableName")
     )
-    rule_variable_new_value: Optional[str] = field(
+    rule_variable_new_value: str | None = field(
         default=None, metadata=config(field_name="ruleVariableNewValue")
     )
 
@@ -216,43 +209,37 @@ class IsensorRuleVariableCustomizationsInput:
 class IsensorChangeMgmtReportList:
     """IsensorChangeMgmtReportList."""
 
-    ack_required: Optional[bool] = field(
+    ack_required: bool | None = field(
         default=None, metadata=config(field_name="ackRequired")
     )
-    acknowledged: Optional[str] = field(
+    acknowledged: str | None = field(
         default=None, metadata=config(field_name="acknowledged")
     )
-    is_shared: Optional[bool] = field(
-        default=None, metadata=config(field_name="isShared")
-    )
-    is_viewed: Optional[bool] = field(
-        default=None, metadata=config(field_name="isViewed")
-    )
-    report_category: Optional[str] = field(
+    is_shared: bool | None = field(default=None, metadata=config(field_name="isShared"))
+    is_viewed: bool | None = field(default=None, metadata=config(field_name="isViewed"))
+    report_category: str | None = field(
         default=None, metadata=config(field_name="reportCategory")
     )
-    report_id: Optional[str] = field(
-        default=None, metadata=config(field_name="reportId")
-    )
-    report_name: Optional[str] = field(
+    report_id: str | None = field(default=None, metadata=config(field_name="reportId"))
+    report_name: str | None = field(
         default=None, metadata=config(field_name="reportName")
     )
-    report_time: Optional[str] = field(
+    report_time: str | None = field(
         default=None, metadata=config(field_name="reportTime")
     )
-    report_type: Optional[str] = field(
+    report_type: str | None = field(
         default=None, metadata=config(field_name="reportType")
     )
-    run_frequency: Optional[str] = field(
+    run_frequency: str | None = field(
         default=None, metadata=config(field_name="runFrequency")
     )
-    start_time: Optional[str] = field(
+    start_time: str | None = field(
         default=None, metadata=config(field_name="startTime")
     )
-    submission_time: Optional[str] = field(
+    submission_time: str | None = field(
         default=None, metadata=config(field_name="submissionTime")
     )
-    state: Optional[str] = field(default=None, metadata=config(field_name="state"))
+    state: str | None = field(default=None, metadata=config(field_name="state"))
 
 
 @dataclass_json
@@ -260,10 +247,10 @@ class IsensorChangeMgmtReportList:
 class IsensorReportRule:
     """IsensorReportRule."""
 
-    description: Optional[str] = field(
+    description: str | None = field(
         default=None, metadata=config(field_name="description")
     )
-    type: Optional[str] = field(default=None, metadata=config(field_name="type"))
+    type: str | None = field(default=None, metadata=config(field_name="type"))
 
 
 @dataclass_json
@@ -271,22 +258,20 @@ class IsensorReportRule:
 class NdrDevicePolicyResult:
     """NdrDevicePolicyResult."""
 
-    application_name: Optional[str] = field(
+    application_name: str | None = field(
         default=None, metadata=config(field_name="applicationName")
     )
-    application_component: Optional[str] = field(
+    application_component: str | None = field(
         default=None, metadata=config(field_name="applicationComponent")
     )
-    item_name: Optional[str] = field(
-        default=None, metadata=config(field_name="itemName")
-    )
-    item_value: Optional[str] = field(
+    item_name: str | None = field(default=None, metadata=config(field_name="itemName"))
+    item_value: str | None = field(
         default=None, metadata=config(field_name="itemValue")
     )
-    technical_description: Optional[str] = field(
+    technical_description: str | None = field(
         default=None, metadata=config(field_name="technicalDescription")
     )
-    tenant_description: Optional[str] = field(
+    tenant_description: str | None = field(
         default=None, metadata=config(field_name="tenantDescription")
     )
 
@@ -296,18 +281,16 @@ class NdrDevicePolicyResult:
 class NdrPolicyInput:
     """NdrPolicyInput."""
 
-    internal_device_name: Optional[str] = field(
+    internal_device_name: str | None = field(
         default=None, metadata=config(field_name="internalDeviceName")
     )
-    application_name: Optional[str] = field(
+    application_name: str | None = field(
         default=None, metadata=config(field_name="applicationName")
     )
-    application_component: Optional[str] = field(
+    application_component: str | None = field(
         default=None, metadata=config(field_name="applicationComponent")
     )
-    item_name: Optional[str] = field(
-        default=None, metadata=config(field_name="itemName")
-    )
+    item_name: str | None = field(default=None, metadata=config(field_name="itemName"))
 
 
 @dataclass_json
@@ -315,9 +298,9 @@ class NdrPolicyInput:
 class IsensorJob:
     """IsensorJob."""
 
-    id: Optional[str] = field(default=None, metadata=config(field_name="id"))
-    name: Optional[str] = field(default=None, metadata=config(field_name="name"))
-    status: Optional[Union[IsensorJobState, TaegisEnum]] = field(
+    id: str | None = field(default=None, metadata=config(field_name="id"))
+    name: str | None = field(default=None, metadata=config(field_name="name"))
+    status: IsensorJobState | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -332,22 +315,18 @@ class IsensorJob:
 class IsensorFirewallRule:
     """IsensorFirewallRule."""
 
-    id: Optional[str] = field(default=None, metadata=config(field_name="id"))
-    src_addr: Optional[str] = field(default=None, metadata=config(field_name="srcAddr"))
-    dst_addr: Optional[str] = field(default=None, metadata=config(field_name="dstAddr"))
-    src_port: Optional[str] = field(default=None, metadata=config(field_name="srcPort"))
-    dst_port: Optional[str] = field(default=None, metadata=config(field_name="dstPort"))
-    protocol: Optional[str] = field(
-        default=None, metadata=config(field_name="protocol")
-    )
-    end_date: Optional[str] = field(default=None, metadata=config(field_name="endDate"))
-    start_date: Optional[str] = field(
+    id: str | None = field(default=None, metadata=config(field_name="id"))
+    src_addr: str | None = field(default=None, metadata=config(field_name="srcAddr"))
+    dst_addr: str | None = field(default=None, metadata=config(field_name="dstAddr"))
+    src_port: str | None = field(default=None, metadata=config(field_name="srcPort"))
+    dst_port: str | None = field(default=None, metadata=config(field_name="dstPort"))
+    protocol: str | None = field(default=None, metadata=config(field_name="protocol"))
+    end_date: str | None = field(default=None, metadata=config(field_name="endDate"))
+    start_date: str | None = field(
         default=None, metadata=config(field_name="startDate")
     )
-    optional: Optional[str] = field(
-        default=None, metadata=config(field_name="optional")
-    )
-    rule: Optional[Union[IsensorRuleAction, TaegisEnum]] = field(
+    optional: str | None = field(default=None, metadata=config(field_name="optional"))
+    rule: IsensorRuleAction | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -362,8 +341,8 @@ class IsensorFirewallRule:
 class IsensorFirewallRulePayload:
     """IsensorFirewallRulePayload."""
 
-    job_name: Optional[str] = field(default=None, metadata=config(field_name="jobName"))
-    firewall_rules: Optional[list[IsensorFirewallRule]] = field(
+    job_name: str | None = field(default=None, metadata=config(field_name="jobName"))
+    firewall_rules: list[IsensorFirewallRule] | None = field(
         default=None, metadata=config(field_name="firewallRules")
     )
 
@@ -373,14 +352,14 @@ class IsensorFirewallRulePayload:
 class IsensorRuleVariableCustomizationsPayload:
     """IsensorRuleVariableCustomizationsPayload."""
 
-    rule_variable_name: Optional[str] = field(
+    rule_variable_name: str | None = field(
         default=None, metadata=config(field_name="ruleVariableName")
     )
-    rule_variable_new_value: Optional[str] = field(
+    rule_variable_new_value: str | None = field(
         default=None, metadata=config(field_name="ruleVariableNewValue")
     )
-    message: Optional[str] = field(default=None, metadata=config(field_name="message"))
-    status: Optional[Union[IsensorRvcState, TaegisEnum]] = field(
+    message: str | None = field(default=None, metadata=config(field_name="message"))
+    status: IsensorRvcState | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -395,23 +374,21 @@ class IsensorRuleVariableCustomizationsPayload:
 class IsensorChangeMgmtReportInput:
     """IsensorChangeMgmtReportInput."""
 
-    schedule_name: Optional[str] = field(
+    schedule_name: str | None = field(
         default=None, metadata=config(field_name="scheduleName")
     )
-    from_date: Optional[str] = field(
-        default=None, metadata=config(field_name="fromDate")
-    )
-    to_date: Optional[str] = field(default=None, metadata=config(field_name="toDate"))
-    recurrence_type: Optional[str] = field(
+    from_date: str | None = field(default=None, metadata=config(field_name="fromDate"))
+    to_date: str | None = field(default=None, metadata=config(field_name="toDate"))
+    recurrence_type: str | None = field(
         default=None, metadata=config(field_name="recurrenceType")
     )
-    include_details: Optional[bool] = field(
+    include_details: bool | None = field(
         default=None, metadata=config(field_name="includeDetails")
     )
-    preferred_report_output: Optional[str] = field(
+    preferred_report_output: str | None = field(
         default=None, metadata=config(field_name="preferredReportOutput")
     )
-    time_period: Optional[Union[IsensorReportTimePeriod, TaegisEnum]] = field(
+    time_period: IsensorReportTimePeriod | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -426,32 +403,28 @@ class IsensorChangeMgmtReportInput:
 class NdrMaintenanceWindowInput:
     """NdrMaintenanceWindowInput."""
 
-    internal_device_name: Optional[str] = field(
+    internal_device_name: str | None = field(
         default=None, metadata=config(field_name="internalDeviceName")
     )
-    name: Optional[str] = field(default=None, metadata=config(field_name="name"))
-    description: Optional[str] = field(
+    name: str | None = field(default=None, metadata=config(field_name="name"))
+    description: str | None = field(
         default=None, metadata=config(field_name="description")
     )
-    start_hour: Optional[int] = field(
+    start_hour: int | None = field(
         default=None, metadata=config(field_name="startHour")
     )
-    timezone: Optional[str] = field(
-        default=None, metadata=config(field_name="timezone")
-    )
-    start_date: Optional[str] = field(
+    timezone: str | None = field(default=None, metadata=config(field_name="timezone"))
+    start_date: str | None = field(
         default=None, metadata=config(field_name="startDate")
     )
-    duration: Optional[int] = field(
-        default=None, metadata=config(field_name="duration")
-    )
-    all_tenant_devices: Optional[bool] = field(
+    duration: int | None = field(default=None, metadata=config(field_name="duration"))
+    all_tenant_devices: bool | None = field(
         default=None, metadata=config(field_name="allTenantDevices")
     )
-    outage_permitted: Optional[bool] = field(
+    outage_permitted: bool | None = field(
         default=None, metadata=config(field_name="outagePermitted")
     )
-    week_day: Optional[Union[NdrWeekDay, TaegisEnum]] = field(
+    week_day: NdrWeekDay | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -466,26 +439,22 @@ class NdrMaintenanceWindowInput:
 class IsensorChangeMgmtReportPayload:
     """IsensorChangeMgmtReportPayload."""
 
-    schedule_name: Optional[str] = field(
+    schedule_name: str | None = field(
         default=None, metadata=config(field_name="scheduleName")
     )
-    from_date: Optional[str] = field(
-        default=None, metadata=config(field_name="fromDate")
-    )
-    to_date: Optional[str] = field(default=None, metadata=config(field_name="toDate"))
-    recurrence_type: Optional[str] = field(
+    from_date: str | None = field(default=None, metadata=config(field_name="fromDate"))
+    to_date: str | None = field(default=None, metadata=config(field_name="toDate"))
+    recurrence_type: str | None = field(
         default=None, metadata=config(field_name="recurrenceType")
     )
-    include_details: Optional[bool] = field(
+    include_details: bool | None = field(
         default=None, metadata=config(field_name="includeDetails")
     )
-    preferred_report_output: Optional[str] = field(
+    preferred_report_output: str | None = field(
         default=None, metadata=config(field_name="preferredReportOutput")
     )
-    location: Optional[str] = field(
-        default=None, metadata=config(field_name="location")
-    )
-    time_period: Optional[Union[IsensorReportTimePeriod, TaegisEnum]] = field(
+    location: str | None = field(default=None, metadata=config(field_name="location"))
+    time_period: IsensorReportTimePeriod | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -500,22 +469,22 @@ class IsensorChangeMgmtReportPayload:
 class IsensorReportRuleset:
     """IsensorReportRuleset."""
 
-    rollout_date: Optional[str] = field(
+    rollout_date: str | None = field(
         default=None, metadata=config(field_name="rolloutDate")
     )
-    rules_added: Optional[str] = field(
+    rules_added: str | None = field(
         default=None, metadata=config(field_name="rulesAdded")
     )
-    rules_changed: Optional[str] = field(
+    rules_changed: str | None = field(
         default=None, metadata=config(field_name="rulesChanged")
     )
-    rules_deleted: Optional[str] = field(
+    rules_deleted: str | None = field(
         default=None, metadata=config(field_name="rulesDeleted")
     )
-    ruleset_version: Optional[str] = field(
+    ruleset_version: str | None = field(
         default=None, metadata=config(field_name="rulesetVersion")
     )
-    rules: Optional[list[IsensorReportRule]] = field(
+    rules: list[IsensorReportRule] | None = field(
         default=None, metadata=config(field_name="rules")
     )
 
@@ -525,23 +494,23 @@ class IsensorReportRuleset:
 class NdrEventDeviceResult:
     """NdrEventDeviceResult."""
 
-    event_device_id: Optional[str] = field(
+    event_device_id: str | None = field(
         default=None, metadata=config(field_name="eventDeviceId")
     )
-    internal_device_name: Optional[str] = field(
+    internal_device_name: str | None = field(
         default=None, metadata=config(field_name="internalDeviceName")
     )
-    name: Optional[str] = field(default=None, metadata=config(field_name="name"))
-    description: Optional[str] = field(
+    name: str | None = field(default=None, metadata=config(field_name="name"))
+    description: str | None = field(
         default=None, metadata=config(field_name="description")
     )
-    start_date: Optional[str] = field(
+    start_date: str | None = field(
         default=None, metadata=config(field_name="startDate")
     )
-    deferrable: Optional[bool] = field(
+    deferrable: bool | None = field(
         default=None, metadata=config(field_name="deferrable")
     )
-    status: Optional[Union[NdrEventDeviceStatus, TaegisEnum]] = field(
+    status: NdrEventDeviceStatus | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -556,20 +525,20 @@ class NdrEventDeviceResult:
 class NdrDeferEventDeviceResult:
     """NdrDeferEventDeviceResult."""
 
-    event_device_id: Optional[str] = field(
+    event_device_id: str | None = field(
         default=None, metadata=config(field_name="eventDeviceId")
     )
-    internal_device_name: Optional[str] = field(
+    internal_device_name: str | None = field(
         default=None, metadata=config(field_name="internalDeviceName")
     )
-    start_date: Optional[str] = field(
+    start_date: str | None = field(
         default=None, metadata=config(field_name="startDate")
     )
-    name: Optional[str] = field(default=None, metadata=config(field_name="name"))
-    description: Optional[str] = field(
+    name: str | None = field(default=None, metadata=config(field_name="name"))
+    description: str | None = field(
         default=None, metadata=config(field_name="description")
     )
-    status: Optional[Union[NdrEventDeviceStatus, TaegisEnum]] = field(
+    status: NdrEventDeviceStatus | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -584,44 +553,42 @@ class NdrDeferEventDeviceResult:
 class IsensorDetail:
     """IsensorDetail."""
 
-    id: Optional[str] = field(default=None, metadata=config(field_name="id"))
-    name: Optional[str] = field(default=None, metadata=config(field_name="name"))
-    type: Optional[str] = field(default=None, metadata=config(field_name="type"))
-    uin: Optional[str] = field(default=None, metadata=config(field_name="uin"))
-    rule_set_version: Optional[str] = field(
+    id: str | None = field(default=None, metadata=config(field_name="id"))
+    name: str | None = field(default=None, metadata=config(field_name="name"))
+    type: str | None = field(default=None, metadata=config(field_name="type"))
+    uin: str | None = field(default=None, metadata=config(field_name="uin"))
+    rule_set_version: str | None = field(
         default=None, metadata=config(field_name="ruleSetVersion")
     )
-    subscription_type: Optional[str] = field(
+    subscription_type: str | None = field(
         default=None, metadata=config(field_name="subscriptionType")
     )
-    home_net: Optional[str] = field(default=None, metadata=config(field_name="homeNet"))
-    external_net: Optional[str] = field(
+    home_net: str | None = field(default=None, metadata=config(field_name="homeNet"))
+    external_net: str | None = field(
         default=None, metadata=config(field_name="externalNet")
     )
-    http_ports: Optional[str] = field(
+    http_ports: str | None = field(
         default=None, metadata=config(field_name="httpPorts")
     )
-    dhcp: Optional[bool] = field(default=None, metadata=config(field_name="dhcp"))
-    ip_address: Optional[str] = field(
+    dhcp: bool | None = field(default=None, metadata=config(field_name="dhcp"))
+    ip_address: str | None = field(
         default=None, metadata=config(field_name="ipAddress")
     )
-    tenant_name: Optional[str] = field(
+    tenant_name: str | None = field(
         default=None, metadata=config(field_name="tenantName")
     )
-    tenant_id: Optional[str] = field(
-        default=None, metadata=config(field_name="tenantId")
-    )
-    is_partner: Optional[bool] = field(
+    tenant_id: str | None = field(default=None, metadata=config(field_name="tenantId"))
+    is_partner: bool | None = field(
         default=None, metadata=config(field_name="isPartner")
     )
-    ndr_software_version: Optional[str] = field(
+    ndr_software_version: str | None = field(
         default=None, metadata=config(field_name="ndrSoftwareVersion")
     )
-    ips_engine_version: Optional[str] = field(
+    ips_engine_version: str | None = field(
         default=None, metadata=config(field_name="ipsEngineVersion")
     )
-    hw_type: Optional[str] = field(default=None, metadata=config(field_name="hwType"))
-    mode: Optional[Union[ISensorMode, TaegisEnum]] = field(
+    hw_type: str | None = field(default=None, metadata=config(field_name="hwType"))
+    mode: ISensorMode | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -629,7 +596,7 @@ class IsensorDetail:
             field_name="mode",
         ),
     )
-    health: Optional[Union[IsensorHealth, TaegisEnum]] = field(
+    health: IsensorHealth | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -644,38 +611,30 @@ class IsensorDetail:
 class NdrMaintenanceWindowResult:
     """NdrMaintenanceWindowResult."""
 
-    internal_device_name: Optional[str] = field(
+    internal_device_name: str | None = field(
         default=None, metadata=config(field_name="internalDeviceName")
     )
-    name: Optional[str] = field(default=None, metadata=config(field_name="name"))
-    description: Optional[str] = field(
+    name: str | None = field(default=None, metadata=config(field_name="name"))
+    description: str | None = field(
         default=None, metadata=config(field_name="description")
     )
-    device_id: Optional[str] = field(
-        default=None, metadata=config(field_name="deviceId")
-    )
-    start_hour: Optional[int] = field(
+    device_id: str | None = field(default=None, metadata=config(field_name="deviceId"))
+    start_hour: int | None = field(
         default=None, metadata=config(field_name="startHour")
     )
-    timezone: Optional[str] = field(
-        default=None, metadata=config(field_name="timezone")
-    )
-    start_date: Optional[str] = field(
+    timezone: str | None = field(default=None, metadata=config(field_name="timezone"))
+    start_date: str | None = field(
         default=None, metadata=config(field_name="startDate")
     )
-    duration: Optional[int] = field(
-        default=None, metadata=config(field_name="duration")
-    )
-    all_tenant_devices: Optional[bool] = field(
+    duration: int | None = field(default=None, metadata=config(field_name="duration"))
+    all_tenant_devices: bool | None = field(
         default=None, metadata=config(field_name="allTenantDevices")
     )
-    outage_permitted: Optional[bool] = field(
+    outage_permitted: bool | None = field(
         default=None, metadata=config(field_name="outagePermitted")
     )
-    no_device: Optional[bool] = field(
-        default=None, metadata=config(field_name="noDevice")
-    )
-    freq: Optional[Union[NdrMaintenanceFreq, TaegisEnum]] = field(
+    no_device: bool | None = field(default=None, metadata=config(field_name="noDevice"))
+    freq: NdrMaintenanceFreq | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -683,7 +642,7 @@ class NdrMaintenanceWindowResult:
             field_name="freq",
         ),
     )
-    week_day: Optional[Union[NdrWeekDay, TaegisEnum]] = field(
+    week_day: NdrWeekDay | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -698,14 +657,14 @@ class NdrMaintenanceWindowResult:
 class IsensorFirewallRules:
     """IsensorFirewallRules."""
 
-    id: Optional[str] = field(default=None, metadata=config(field_name="id"))
-    shuns: Optional[list[IsensorFirewallRule]] = field(
+    id: str | None = field(default=None, metadata=config(field_name="id"))
+    shuns: list[IsensorFirewallRule] | None = field(
         default=None, metadata=config(field_name="shuns")
     )
-    trusts: Optional[list[IsensorFirewallRule]] = field(
+    trusts: list[IsensorFirewallRule] | None = field(
         default=None, metadata=config(field_name="trusts")
     )
-    bypasses: Optional[list[IsensorFirewallRule]] = field(
+    bypasses: list[IsensorFirewallRule] | None = field(
         default=None, metadata=config(field_name="bypasses")
     )
 
@@ -715,25 +674,23 @@ class IsensorFirewallRules:
 class IsensorRuleChange:
     """IsensorRuleChange."""
 
-    device_ip: Optional[str] = field(
-        default=None, metadata=config(field_name="deviceIp")
-    )
-    device_name: Optional[str] = field(
+    device_ip: str | None = field(default=None, metadata=config(field_name="deviceIp"))
+    device_name: str | None = field(
         default=None, metadata=config(field_name="deviceName")
     )
-    rules_added: Optional[str] = field(
+    rules_added: str | None = field(
         default=None, metadata=config(field_name="rulesAdded")
     )
-    rules_changed: Optional[str] = field(
+    rules_changed: str | None = field(
         default=None, metadata=config(field_name="rulesChanged")
     )
-    rules_deleted: Optional[str] = field(
+    rules_deleted: str | None = field(
         default=None, metadata=config(field_name="rulesDeleted")
     )
-    ruleset_rollouts: Optional[str] = field(
+    ruleset_rollouts: str | None = field(
         default=None, metadata=config(field_name="rulesetRollouts")
     )
-    rulesets: Optional[list[IsensorReportRuleset]] = field(
+    rulesets: list[IsensorReportRuleset] | None = field(
         default=None, metadata=config(field_name="rulesets")
     )
 
@@ -743,20 +700,18 @@ class IsensorRuleChange:
 class IsensorReportResult:
     """IsensorReportResult."""
 
-    report_id: Optional[str] = field(
-        default=None, metadata=config(field_name="reportId")
-    )
-    end_date: Optional[str] = field(default=None, metadata=config(field_name="endDate"))
-    locale: Optional[str] = field(default=None, metadata=config(field_name="locale"))
-    report_variation: Optional[str] = field(
+    report_id: str | None = field(default=None, metadata=config(field_name="reportId"))
+    end_date: str | None = field(default=None, metadata=config(field_name="endDate"))
+    locale: str | None = field(default=None, metadata=config(field_name="locale"))
+    report_variation: str | None = field(
         default=None, metadata=config(field_name="reportVariation")
     )
-    start_date: Optional[str] = field(
+    start_date: str | None = field(
         default=None, metadata=config(field_name="startDate")
     )
-    user_time_zone: Optional[str] = field(
+    user_time_zone: str | None = field(
         default=None, metadata=config(field_name="userTimeZone")
     )
-    isensor_rule_changes: Optional[list[IsensorRuleChange]] = field(
+    isensor_rule_changes: list[IsensorRuleChange] | None = field(
         default=None, metadata=config(field_name="isensorRuleChanges")
     )

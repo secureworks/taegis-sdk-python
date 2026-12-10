@@ -1,7 +1,6 @@
 """Taegis SDK Templates."""
 
 from pathlib import Path
-from typing import Union
 
 from taegis_sdk_python.config import get_config, write_config, write_to_config
 from taegis_sdk_python.templates._jinja2 import (
@@ -24,7 +23,7 @@ def check_template_config_presets():
     write_config(config)
 
 
-def set_template_path(path: Union[Path, str]):
+def set_template_path(path: Path | str):
     """Set Jinja2 Template directory."""
     if isinstance(path, str):
         path = Path(path)

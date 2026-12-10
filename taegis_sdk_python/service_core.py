@@ -12,18 +12,18 @@ from typing import TYPE_CHECKING, Any
 
 import backoff
 from gql import Client, GraphQLRequest
-from gql.transport import Transport
+from gql.transport import AsyncTransport, Transport
 from gql.transport.aiohttp import AIOHTTPTransport
 from gql.transport.aiohttp_websockets import AIOHTTPWebsocketsTransport
-from graphql import GraphQLError, GraphQLField, GraphQLSchema
+from graphql import FieldNode, GraphQLError, GraphQLField, GraphQLSchema
 
 from taegis_sdk_python._consts import DEFAULT_GATEWAY
 from taegis_sdk_python.errors import InvalidGraphQLEndpoint
-from taegis_sdk_python.utils import async_block, prepare_variables, remove_node
 from taegis_sdk_python.middlewares.retry._default import (
     config_max_time,
     config_max_tries,
 )
+from taegis_sdk_python.utils import async_block, prepare_variables, remove_node
 
 if TYPE_CHECKING:  # pragma: no cover
     from taegis_sdk_python.services import GraphQLService
@@ -87,11 +87,11 @@ class SchemaCacheMap:
         return cls._instance
 
     def __post_init__(self, expires: int = 5):
-        self._map = {}
-        self._expires = expires
+        self._map: dict[str, SchemaCache] = {}
+        self._expires: int = expires
 
     def get(
-        self, transport: Transport, introspection_args: dict[str, Any]
+        self, transport: Transport | AsyncTransport, introspection_args: dict[str, Any]
     ) -> GraphQLSchema:
         """Get the schema from the map.
 
@@ -100,7 +100,7 @@ class SchemaCacheMap:
 
         Parameters
         ----------
-        transport : Transport
+        transport : Transport | AsyncTransport
             gql Transport
         introspection_args : Dict[str, Any]
             Introspection Query arguments
@@ -121,14 +121,21 @@ class SchemaCacheMap:
                         schema=self.retrieve_schema(transport, introspection_args),
                     )
 
-        return self._map.get(transport.url).schema
+        schema_map = self._map.get(transport.url)
+        if not schema_map:
+            raise ValueError(f"Schema not found for transport: {transport.url}")
 
-    def clear(self, transport: Transport):
+        if schema_map.schema is None:
+            raise ValueError(f"Schema not loaded for transport: {transport.url}")
+
+        return schema_map.schema
+
+    def clear(self, transport: Transport | AsyncTransport):
         """Clear the schema from the map.
 
         Parameters
         ----------
-        transport : Transport
+        transport : Transport | AsyncTransport
             gql Transport
         """
         if transport.url in self._map:
@@ -164,6 +171,9 @@ class SchemaCacheMap:
         async with client:
             schema = client.schema
 
+        if schema is None:
+            raise ValueError("Unable to retrieve GraphQL schema.")
+
         return schema
 
 
@@ -186,7 +196,12 @@ class ServiceCore:
     @property
     def sync_url(self) -> str:
         """Syncronous URL."""
-        return self.service.url or self._urls.get(self.service.environment)
+        url = self.service.url or self._urls.get(self.service.environment)
+        if url is None:
+            raise ValueError(
+                f"No URL configured for environment: {self.service.environment}"
+            )
+        return url
 
     @property
     def exclude_deprecated_output(self):
@@ -294,7 +309,10 @@ class ServiceCore:
         -------
         GraphQLSchema
         """
-        return self.sync_client.schema
+        schema = self.sync_client.schema
+        if schema is None:
+            raise ValueError("Unable to retrieve GraphQL schema.")
+        return schema
 
     def clear_schema(self):
         """Clears the introspection schema."""
@@ -354,7 +372,13 @@ class ServiceCore:
         InvalidGraphQLEndpoint
         """
         operation_type = "query"
-        graphql_field = self.get_sync_schema().query_type.fields.get(endpoint)
+        schema = self.get_sync_schema()
+        if schema is None:
+            raise InvalidGraphQLEndpoint("Unable to retrieve GraphQL schema.")
+        root_type = schema.query_type
+        if root_type is None:
+            raise InvalidGraphQLEndpoint("Schema does not define a query type.")
+        graphql_field = root_type.fields.get(endpoint)
         if not graphql_field:
             raise InvalidGraphQLEndpoint(message=f"{endpoint} not found in schema")
 
@@ -407,7 +431,13 @@ class ServiceCore:
         InvalidGraphQLEndpoint
         """
         operation_type = "mutation"
-        graphql_field = self.get_sync_schema().mutation_type.fields.get(endpoint)
+        schema = self.get_sync_schema()
+        if schema is None:
+            raise InvalidGraphQLEndpoint("Unable to retrieve GraphQL schema.")
+        root_type = schema.mutation_type
+        if root_type is None:
+            raise InvalidGraphQLEndpoint("Schema does not define a mutation type.")
+        graphql_field = root_type.fields.get(endpoint)
         if not graphql_field:
             raise InvalidGraphQLEndpoint(message=f"{endpoint} not found in schema")
 
@@ -484,10 +514,10 @@ class ServiceCore:
     @backoff.on_exception(
         backoff.expo,
         GraphQLError,
-        max_time=config_max_time,
-        max_tries=config_max_tries,
+        max_time=config_max_time,  # ty: ignore[invalid-argument-type]
+        max_tries=config_max_tries,  # ty: ignore[invalid-argument-type]
         giveup=lambda e: isinstance(e.extensions, dict)
-        and not e.extensions.get("subcode") in ("EVENTSx1203",),
+        and e.extensions.get("subcode") != "EVENTSx1203",
     )
     @async_block
     async def execute(
@@ -536,10 +566,10 @@ class ServiceCore:
     @backoff.on_exception(
         backoff.expo,
         GraphQLError,
-        max_time=config_max_time,
-        max_tries=config_max_tries,
+        max_time=config_max_time,  # ty: ignore[invalid-argument-type]
+        max_tries=config_max_tries,  # ty: ignore[invalid-argument-type]
         giveup=lambda e: isinstance(e.extensions, dict)
-        and not e.extensions.get("subcode") in ("EVENTSx1203",),
+        and e.extensions.get("subcode") != "EVENTSx1203",
     )
     @async_block
     async def subscribe(
@@ -627,12 +657,13 @@ class ServiceCore:
                         "Cannot query field" in exc.message
                         or "Unknown type" in exc.message
                     ):
+                        node = exc.nodes[0] if exc.nodes else None
+                        if not isinstance(node, FieldNode) or not exc.locations:
+                            raise
                         log.warning(
-                            f"{self.service.environment} - field {exc.nodes[0].name.value} not found.  Removing from query string..."
+                            f"{self.service.environment} - field {node.name.value} not found.  Removing from query string..."
                         )
-                        query_string = remove_node(
-                            query_string, exc.nodes[0], exc.locations[0]
-                        )
+                        query_string = remove_node(query_string, node, exc.locations[0])
                     else:
                         raise
 

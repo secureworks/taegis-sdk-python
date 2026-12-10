@@ -6,7 +6,6 @@
 # DO NOT MODIFY
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from dataclasses_json import config, dataclass_json
 
@@ -16,19 +15,17 @@ from dataclasses_json import config, dataclass_json
 class ParseError:
     """ParseError."""
 
-    description: Optional[str] = field(
+    description: str | None = field(
         default=None, metadata=config(field_name="description")
     )
-    start_line: Optional[int] = field(
+    start_line: int | None = field(
         default=None, metadata=config(field_name="startLine")
     )
-    stop_line: Optional[int] = field(
-        default=None, metadata=config(field_name="stopLine")
-    )
-    start_column: Optional[int] = field(
+    stop_line: int | None = field(default=None, metadata=config(field_name="stopLine"))
+    start_column: int | None = field(
         default=None, metadata=config(field_name="startColumn")
     )
-    stop_column: Optional[int] = field(
+    stop_column: int | None = field(
         default=None, metadata=config(field_name="stopColumn")
     )
 
@@ -38,9 +35,9 @@ class ParseError:
 class Aggregation:
     """Aggregation."""
 
-    type: Optional[str] = field(default=None, metadata=config(field_name="type"))
-    field_: Optional[str] = field(default=None, metadata=config(field_name="field"))
-    alias: Optional[str] = field(default=None, metadata=config(field_name="alias"))
+    type: str | None = field(default=None, metadata=config(field_name="type"))
+    field_: str | None = field(default=None, metadata=config(field_name="field"))
+    alias: str | None = field(default=None, metadata=config(field_name="alias"))
 
 
 @dataclass_json
@@ -48,8 +45,8 @@ class Aggregation:
 class By:
     """By."""
 
-    value: Optional[str] = field(default=None, metadata=config(field_name="value"))
-    is_interval: Optional[bool] = field(
+    value: str | None = field(default=None, metadata=config(field_name="value"))
+    is_interval: bool | None = field(
         default=None, metadata=config(field_name="isInterval")
     )
 
@@ -59,8 +56,8 @@ class By:
 class SortField:
     """SortField."""
 
-    ident: Optional[str] = field(default=None, metadata=config(field_name="ident"))
-    ascending: Optional[bool] = field(
+    ident: str | None = field(default=None, metadata=config(field_name="ident"))
+    ascending: bool | None = field(
         default=None, metadata=config(field_name="ascending")
     )
 
@@ -70,7 +67,7 @@ class SortField:
 class EventQueryOptions:
     """EventQueryOptions."""
 
-    aggregation_off: Optional[bool] = field(
+    aggregation_off: bool | None = field(
         default=None, metadata=config(field_name="aggregationOff")
     )
 
@@ -80,10 +77,10 @@ class EventQueryOptions:
 class Aggregate:
     """Aggregate."""
 
-    aggregations: Optional[list[Aggregation]] = field(
+    aggregations: list[Aggregation] | None = field(
         default=None, metadata=config(field_name="aggregations")
     )
-    by: Optional[list[By]] = field(default=None, metadata=config(field_name="by"))
+    by: list[By] | None = field(default=None, metadata=config(field_name="by"))
 
 
 @dataclass_json
@@ -91,15 +88,13 @@ class Aggregate:
 class PipelineFunc:
     """PipelineFunc."""
 
-    head: Optional[int] = field(default=None, metadata=config(field_name="head"))
-    tail: Optional[int] = field(default=None, metadata=config(field_name="tail"))
-    fields: Optional[list[str]] = field(
-        default=None, metadata=config(field_name="fields")
-    )
-    aggregate: Optional[Aggregate] = field(
+    head: int | None = field(default=None, metadata=config(field_name="head"))
+    tail: int | None = field(default=None, metadata=config(field_name="tail"))
+    fields: list[str] | None = field(default=None, metadata=config(field_name="fields"))
+    aggregate: Aggregate | None = field(
         default=None, metadata=config(field_name="aggregate")
     )
-    sort: Optional[list[SortField]] = field(
+    sort: list[SortField] | None = field(
         default=None, metadata=config(field_name="sort")
     )
 
@@ -109,15 +104,13 @@ class PipelineFunc:
 class ValidatorResults:
     """ValidatorResults."""
 
-    types: Optional[list[str]] = field(
-        default=None, metadata=config(field_name="types")
-    )
-    errors: Optional[list[ParseError]] = field(
+    types: list[str] | None = field(default=None, metadata=config(field_name="types"))
+    errors: list[ParseError] | None = field(
         default=None, metadata=config(field_name="errors")
     )
-    warnings: Optional[list[ParseError]] = field(
+    warnings: list[ParseError] | None = field(
         default=None, metadata=config(field_name="warnings")
     )
-    pipeline: Optional[list[PipelineFunc]] = field(
+    pipeline: list[PipelineFunc] | None = field(
         default=None, metadata=config(field_name="pipeline")
     )

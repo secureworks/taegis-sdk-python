@@ -6,7 +6,7 @@ from taegis_sdk_python.services.vdr.queries import TaegisSDKVdrQuery
 from taegis_sdk_python.services.vdr.subscriptions import TaegisSDKVdrSubscription
 
 
-class VDRService(ServiceCore):
+class VdrService(ServiceCore):
     """Taegis VDR Service."""
 
     @property

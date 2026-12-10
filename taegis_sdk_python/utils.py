@@ -3,12 +3,14 @@
 Taegis SDK Python General Utilities"""
 
 import asyncio
-import concurrent
+import concurrent.futures
 import logging
-from dataclasses import Field, is_dataclass
+from collections.abc import Callable
 from dataclasses import fields as dc_fields
-from enum import Enum, EnumMeta
-from typing import Any, Callable, Optional, Union
+from dataclasses import is_dataclass
+from enum import Enum
+from types import NoneType
+from typing import Any
 
 from graphql.language.ast import FieldNode
 from graphql.language.location import SourceLocation
@@ -21,7 +23,7 @@ from taegis_sdk_python._consts import TaegisEnum
 log = logging.getLogger(__name__)
 
 
-def unwrap(t: Field) -> Any:
+def unwrap(t: Any) -> Any:
     """Unwarp the provided fields
 
         Example conversions:
@@ -33,8 +35,8 @@ def unwrap(t: Field) -> Any:
 
     Parameters
     ----------
-    t : Field
-        DataClass Field
+    t : Any
+        DataClass Field type
 
     Returns
     -------
@@ -49,7 +51,7 @@ def unwrap(t: Field) -> Any:
     #
     # Neither of these need to be included to
     # generate GraphQL strings sent to the server
-    args = [arg for arg in get_args(t) if arg != type(None) and arg != TaegisEnum]
+    args = [arg for arg in get_args(t) if arg not in (NoneType, TaegisEnum)]
 
     # Unwrap List[type]
     if hasattr(t, "_name") and (
@@ -150,7 +152,7 @@ def build_output_string(cls, exclude_deprecated_output: bool = True) -> str:
         log.debug(f"{cls} is union...")
         output_fields.append("__typename")
         for item in get_args(cls):
-            if item == type(None):
+            if item == NoneType:
                 continue
             output_string = build_output_string(item, exclude_deprecated_output)
             output_fields.append(f"... on {item.__name__} {{ {output_string} }}")
@@ -160,10 +162,9 @@ def build_output_string(cls, exclude_deprecated_output: bool = True) -> str:
             return ""
 
         log.debug("List or Tuple type detected, generating output string...")
-        output_fields.append("{")
-        output_fields.append("__typename")
+        output_fields.extend(("{", "__typename"))
         for item in cls:
-            if item == type(None):
+            if item == NoneType:
                 continue
             output_string = build_output_string(item, exclude_deprecated_output)
             output_fields.append(f"... on {item.__name__} {{ {output_string} }}")
@@ -348,8 +349,8 @@ def prepare_input(value: Any) -> Any:  # pylint: disable=too-many-return-stateme
 
 
 def prepare_variables(
-    variables: Optional[dict[str, Any]] = None,
-) -> Union[None, dict[str, Any]]:
+    variables: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
     """
     Remove None values from a dictionary.
 
@@ -377,9 +378,7 @@ def prepare_variables(
     return {key: value for key, value in variables.items() if value is not None}
 
 
-def parse_union_result(
-    union, result: Union[list[dict[str, Any]], dict[str, Any]]
-) -> Any:
+def parse_union_result(union, result: list[dict[str, Any]] | dict[str, Any]) -> Any:
     """
     Coerse result into a type from union.
 
@@ -453,7 +452,7 @@ def remove_node(query: str, node: FieldNode, location: SourceLocation) -> str:
 
 
 def remove_output_node(
-    output: str, node: str, start: Optional[int] = None, end: Optional[int] = None
+    output: str, node: str, start: int | None = None, end: int | None = None
 ) -> str:
     """Remove a GraphQL Output node from the output string.
 
@@ -529,12 +528,12 @@ def encode_enum(value: Any) -> Any:
     return value
 
 
-def decode_enum(type_: Union[Enum, EnumMeta], value: str):
+def decode_enum(type_: type[Enum], value: str):
     """Decode Enum from string value.
 
     Parameters
     ----------
-    type_ : Union[Enum, EnumMeta]
+    type_ : type[Enum]
         Enum Type
     value : str
         Enum Value

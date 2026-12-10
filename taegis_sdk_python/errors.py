@@ -3,8 +3,6 @@
 Taegis Python SDK Exception class definitions.
 """
 
-from typing import Optional
-
 
 class ServiceCoreException(Exception):
     """Base class for all tool errors."""
@@ -12,8 +10,8 @@ class ServiceCoreException(Exception):
     def __init__(
         self,
         message: str,
-        comments: Optional[list[str]] = None,
-        nested_exception: Optional[BaseException] = None,
+        comments: list[str] | None = None,
+        nested_exception: BaseException | None = None,
     ):
         """ServiceCoreException initialization.
 

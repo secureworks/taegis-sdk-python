@@ -1,7 +1,6 @@
 """Taegis Commons Events search implementations."""
 
 import logging
-from typing import Optional
 
 from taegis_sdk_python import GraphQLService
 from taegis_sdk_python.services.events.types import EventQueryOptions, EventQueryResults
@@ -9,7 +8,7 @@ from taegis_sdk_python.services.events.types import EventQueryOptions, EventQuer
 log = logging.getLogger(__name__)
 
 
-def get_next_page(events_results: list[EventQueryResults]) -> Optional[str]:
+def get_next_page(events_results: list[EventQueryResults]) -> str | None:
     """Retrieve events  next page indicator."""
     try:
         # the next page could be found in any of the result pages,
@@ -27,7 +26,7 @@ def events_search(
     service: GraphQLService,
     query: str,
     *,
-    options: Optional[EventQueryOptions] = None,
+    options: EventQueryOptions | None = None,
     caller_name: str = "Taegis SDK Commons",
     query_source: str = "taegis-sdk-commons"
 ) -> list[EventQueryResults]:

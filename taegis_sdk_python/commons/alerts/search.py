@@ -60,7 +60,7 @@ def alerts_search(
                 poll_responses.append(response)
                 # CX-92571 work around
                 if sum(
-                    len(response.alerts.list_) for response in poll_responses
+                    len(r.alerts.list_ or []) if r.alerts else 0 for r in poll_responses
                 ) >= int(limit):
                     break
 

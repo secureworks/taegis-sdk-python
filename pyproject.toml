@@ -8,18 +8,17 @@ dynamic = ["version"]
 description = "Taegis Python SDK"
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 authors = [{ name = "Micah Pegman", email = "sdks@secureworks.com" }]
 classifiers = [
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
     "aiohttp",
@@ -47,8 +46,9 @@ test = [
     "coverage",
 ]
 dev = [
-    "pylint==3.2.3",
-    "black",
+    "ruff",
+    "ty",
+    "tox>=4.21",
 ]
 
 [project.urls]
@@ -69,5 +69,61 @@ include = [
 type = "virtual"
 installer = "uv"
 
+[tool.ruff]
+target-version = "py310"
+extend-exclude = ["dist", "docs"]
+
 [tool.ruff.lint]
 ignore = ["FA100", "B008", "BLE001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["taegis_sdk_python"]
+
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.ty.analysis]
+# Optional integrations that are not installed in every environment.
+allowed-unresolved-imports = ["simplejson", "taegis_magic.**"]
+
+[tool.ty.rules]
+# Subclasses intentionally extend ordered dataclasses with federated fields.
+subclass-of-dataclass-with-order = "ignore"
+# Generated GraphQL types expose dynamic attributes ty cannot see.
+missing-attribute = "ignore"
+
+[tool.ty.src]
+include = ["taegis_sdk_python"]
+
+[tool.tox]
+requires = ["tox>=4.21"]
+env_list = ["lint", "type", "3.11", "3.12", "3.13", "3.14", "3.15"]
+skip_missing_interpreters = true
+
+[tool.tox.env_run_base]
+description = "Run tests under {base_python}"
+extras = ["test"]
+commands = [
+    ["pytest", { replace = "posargs", default = ["--cov=taegis_sdk_python", "--cov-report=term-missing"], extend = true }],
+]
+
+[tool.tox.env.lint]
+description = "Ruff lint and format check"
+skip_install = true
+deps = ["ruff"]
+commands = [
+    ["ruff", "check", "."],
+    ["ruff", "format", "--check", "."],
+]
+
+[tool.tox.env.type]
+description = "Type check with ty"
+base_python = ["3.11"]
+deps = ["ty"]
+commands = [
+    ["ty", "check", "--python", "{env_python}", "taegis_sdk_python"],
+]

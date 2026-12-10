@@ -1,8 +1,9 @@
 """Taegis Commons Federated Alerts Search implementation."""
 
 import logging
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Optional
+from typing import Any
 
 from dataclasses_json import config, dataclass_json
 
@@ -31,7 +32,7 @@ class TaegisCommonsAuxiliaryEvent(AuxiliaryEvent):
     to take advantage of GQL federated services.
     """
 
-    event_data: Optional[dict[str, Any]] = field(
+    event_data: dict[str, Any] | None = field(
         default=None, metadata=config(field_name="event_data")
     )
 
@@ -41,8 +42,10 @@ class TaegisCommonsAuxiliaryEvent(AuxiliaryEvent):
 class TaegisCommonsAlert2(Alert2):
     """My TaegisCommons Alert2."""
 
-    event_ids: Optional[list[TaegisCommonsAuxiliaryEvent]] = field(
-        default=None, metadata=config(field_name="event_ids")
+    event_ids: list[TaegisCommonsAuxiliaryEvent] | None = (
+        field(
+            default=None, metadata=config(field_name="event_ids")
+        )
     )
 
 
@@ -51,8 +54,10 @@ class TaegisCommonsAlert2(Alert2):
 class TaegisCommonsAlertsList(AlertsList):
     """My TaegisCommons AlertsList."""
 
-    list_: Optional[list[TaegisCommonsAlert2]] = field(
-        default=None, metadata=config(field_name="list")
+    list_: list[TaegisCommonsAlert2] | None = (
+        field(
+            default=None, metadata=config(field_name="list")
+        )
     )
 
 
@@ -61,7 +66,7 @@ class TaegisCommonsAlertsList(AlertsList):
 class TaegisCommonsAlertsResponse(AlertsResponse):
     """My TaegisCommons AlertsResponse."""
 
-    alerts: Optional[TaegisCommonsAlertsList] = field(
+    alerts: TaegisCommonsAlertsList | None = field(
         default=None, metadata=config(field_name="alerts")
     )
 
@@ -156,7 +161,7 @@ def alerts_federated_search(
                 poll_responses.append(response)
                 # CX-92571 work around
                 if sum(
-                    len(response.alerts.list_) for response in poll_responses
+                    len(r.alerts.list_ or []) if r.alerts else 0 for r in poll_responses
                 ) >= int(limit):
                     break
 

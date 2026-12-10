@@ -1,6 +1,6 @@
 """JSON Web Token utilities."""
 
-from typing import Any
+from typing import Any, cast
 
 import jwt
 
@@ -47,6 +47,7 @@ def get_token_tenant_id(access_token: str) -> str:
         Tenant ID
     """
 
-    return decode_token_claims(access_token).get(
-        "https://missione/octolabs/io/tenantIds"
+    return cast(
+        str,
+        decode_token_claims(access_token).get("https://missione/octolabs/io/tenantIds"),
     )

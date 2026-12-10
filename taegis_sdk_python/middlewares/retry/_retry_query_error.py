@@ -1,6 +1,6 @@
 """Taegis SDK Retry Middleware for retryable GraphQL query errors."""
 
-from typing import Any, NamedTuple, Optional
+from typing import Any, NamedTuple
 
 import backoff
 from aiohttp import ClientHandlerType, ClientRequest, ClientResponse
@@ -32,7 +32,7 @@ def _error_extensions(error: Any) -> dict:
     return extensions if isinstance(extensions, dict) else {}
 
 
-def is_retryable_query_error(errors: Optional[list]) -> bool:
+def is_retryable_query_error(errors: list | None) -> bool:
     """Whether any GraphQL error carries a known retryable message."""
     return any(
         any(c == _error_extensions(e).get("subcode") for c in RETRYABLE_SUBCODES)
@@ -40,7 +40,7 @@ def is_retryable_query_error(errors: Optional[list]) -> bool:
     )
 
 
-def retry_after(errors: Optional[list]) -> Optional[float]:
+def retry_after(errors: list | None) -> float | None:
     """Seconds from extensions `retryAfter`, only when `httpStatus` is also present."""
     for error in errors or []:
         extensions = _error_extensions(error)
@@ -85,14 +85,14 @@ def _should_retry_default(attempt: _Attempt) -> bool:
     predicate=_should_retry_after,
     value=lambda a: retry_after(a.errors),
     jitter=None,
-    max_time=config_max_time,
-    max_tries=config_max_tries,
+    max_time=config_max_time,  # ty: ignore[invalid-argument-type]
+    max_tries=config_max_tries,  # ty: ignore[invalid-argument-type]
 )
 @backoff.on_predicate(
     backoff.expo,
     _should_retry_default,
-    max_time=config_max_time,
-    max_tries=config_max_tries,
+    max_time=config_max_time,  # ty: ignore[invalid-argument-type]
+    max_tries=config_max_tries,  # ty: ignore[invalid-argument-type]
 )
 async def _attempt(req: ClientRequest, handler: ClientHandlerType) -> _Attempt:
     response = await handler(req)

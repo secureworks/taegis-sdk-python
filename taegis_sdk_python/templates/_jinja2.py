@@ -4,7 +4,6 @@ import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Union
 
 from jinja2 import Environment, FileSystemLoader
 
@@ -94,7 +93,7 @@ def filter_not_regex(value: list[str], field_name: str, separator="|", escape=Tr
 
 
 def load_jinja2_template_environment(
-    *args, searchpath: Union[str, Path, None] = None, **kwargs
+    *args, searchpath: str | Path | None = None, **kwargs
 ) -> Environment:
     """Standardized Jinja2 Environment with Taegis QL filters."""
     config = get_config()

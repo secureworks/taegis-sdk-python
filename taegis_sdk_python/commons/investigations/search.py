@@ -74,7 +74,7 @@ def investigations_search(
     # endfix
 
     while (
-        sum_results := sum(len(result.investigations) for result in results)
+        sum_results := sum(len(result.investigations or []) for result in results)
     ) < limit:
         page += 1
 

@@ -7,7 +7,6 @@
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Optional, Union
 
 from dataclasses_json import config, dataclass_json
 
@@ -35,8 +34,8 @@ class NLSearchRating(str, Enum):
 class NLSearchInputs:
     """NLSearchInputs."""
 
-    query: Optional[str] = field(default=None, metadata=config(field_name="query"))
-    limit: Optional[int] = field(default=None, metadata=config(field_name="limit"))
+    query: str | None = field(default=None, metadata=config(field_name="query"))
+    limit: int | None = field(default=None, metadata=config(field_name="limit"))
 
 
 @dataclass_json
@@ -44,7 +43,7 @@ class NLSearchInputs:
 class NLSearchFeedbackOutput:
     """NLSearchFeedbackOutput."""
 
-    id: Optional[str] = field(default=None, metadata=config(field_name="id"))
+    id: str | None = field(default=None, metadata=config(field_name="id"))
 
 
 @dataclass_json
@@ -52,10 +51,10 @@ class NLSearchFeedbackOutput:
 class NLSearchOutputs:
     """NLSearchOutputs."""
 
-    id: Optional[str] = field(default=None, metadata=config(field_name="id"))
-    ql: Optional[str] = field(default=None, metadata=config(field_name="ql"))
-    reason: Optional[str] = field(default=None, metadata=config(field_name="reason"))
-    status: Optional[Union[NLSearchStatus, TaegisEnum]] = field(
+    id: str | None = field(default=None, metadata=config(field_name="id"))
+    ql: str | None = field(default=None, metadata=config(field_name="ql"))
+    reason: str | None = field(default=None, metadata=config(field_name="reason"))
+    status: NLSearchStatus | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,
@@ -70,14 +69,12 @@ class NLSearchOutputs:
 class NLSearchFeedback:
     """NLSearchFeedback."""
 
-    id: Optional[str] = field(default=None, metadata=config(field_name="id"))
-    modified: Optional[str] = field(
-        default=None, metadata=config(field_name="modified")
-    )
-    feedback_comment: Optional[str] = field(
+    id: str | None = field(default=None, metadata=config(field_name="id"))
+    modified: str | None = field(default=None, metadata=config(field_name="modified"))
+    feedback_comment: str | None = field(
         default=None, metadata=config(field_name="feedbackComment")
     )
-    rating: Optional[Union[NLSearchRating, TaegisEnum]] = field(
+    rating: NLSearchRating | TaegisEnum | None = field(
         default=None,
         metadata=config(
             encoder=encode_enum,

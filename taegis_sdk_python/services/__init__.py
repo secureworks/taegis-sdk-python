@@ -4,9 +4,9 @@ Taegis SDK Python GraphQL Service manager.
 
 import logging
 import threading
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from ssl import SSLContext
-from typing import Any, Callable, Literal, Optional, Union
+from typing import Any, Literal
 
 import aiohttp
 from aiohttp.client_reqrep import Fingerprint
@@ -87,7 +87,7 @@ from taegis_sdk_python.services.threat_score import ThreatScoreService
 from taegis_sdk_python.services.trigger_action import TriggerActionService
 from taegis_sdk_python.services.trip import TripService
 from taegis_sdk_python.services.users import UsersService
-from taegis_sdk_python.services.vdr import VDRService
+from taegis_sdk_python.services.vdr import VdrService
 from taegis_sdk_python.services.xdr_central_connector import XdrCentralConnectorService
 
 __all__ = ["GraphQLService"]
@@ -101,21 +101,21 @@ class GraphQLService:
     def __init__(  # pylint: disable=too-many-locals
         self,
         *,
-        environment: Optional[str] = None,
-        tenant_id: Optional[str] = None,
-        environments: Optional[Union[dict[str, str], CIMultiDict[str, str]]] = None,
-        gateway: Optional[str] = None,
-        extra_headers: Optional[dict[str, Any]] = None,
+        environment: str | None = None,
+        tenant_id: str | None = None,
+        environments: dict[str, str] | CIMultiDict[str] | None = None,
+        gateway: str | None = None,
+        extra_headers: dict[str, Any] | None = None,
         schema_expiry: int = 5,
-        proxy: Optional[str] = None,
-        proxy_auth: Optional[aiohttp.BasicAuth] = None,
-        proxy_headers: Optional[LooseHeaders] = None,
+        proxy: str | None = None,
+        proxy_auth: aiohttp.BasicAuth | None = None,
+        proxy_headers: LooseHeaders | None = None,
         trust_env: bool = False,
-        ssl: Optional[Union[SSLContext, Literal[False], Fingerprint]] = None,
-        execute_timeout: Optional[Union[int, float]] = 300,
+        ssl: SSLContext | Literal[False] | Fingerprint | None = None,
+        execute_timeout: float | None = 300,
         max_message_size: int = 0,
         use_universal_authentication: bool = False,
-        middlewares: Optional[tuple[Callable]] = None,
+        middlewares: tuple[Callable] | None = None,
         reuse_request_id: bool = False,
         exclude_deprecated_output: bool = True,
     ):  # pylint: disable=too-many-statements
@@ -956,7 +956,7 @@ class GraphQLService:
     def vdr(self):
         """VDR Service Endpoint."""
         if not self._vdr:
-            self._vdr = VDRService(self)
+            self._vdr = VdrService(self)
         return self._vdr
 
     @property

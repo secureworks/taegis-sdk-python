@@ -1,6 +1,6 @@
 """Taegis Commons - Introspection GraphQL operations."""
 
-from typing import Any, Optional
+from typing import Any
 
 from graphql import GraphQLSchema
 
@@ -14,7 +14,7 @@ from taegis_sdk_python import (
 def introspection_query(
     service: GraphQLService,
     endpoint: str,
-    schema: Optional[GraphQLSchema] = None,
+    schema: GraphQLSchema | None = None,
     **kwargs,
 ) -> Any:
     """Generate a GraphQL Query operation with output based on server-side introspection.
@@ -35,7 +35,10 @@ def introspection_query(
     if schema is None:
         schema = service.core.schema
     # parse the correct output fields for the desired query from the schema
-    field = schema.query_type.fields.get(endpoint)
+    root_type = schema.query_type
+    if root_type is None:
+        raise ValueError("Schema does not define a query type.")
+    field = root_type.fields.get(endpoint)
 
     output = build_output_string_from_introspection(field)
 
@@ -51,7 +54,7 @@ def introspection_query(
 def introspection_mutation(
     service: GraphQLService,
     endpoint: str,
-    schema: Optional[GraphQLSchema] = None,
+    schema: GraphQLSchema | None = None,
     **kwargs,
 ) -> Any:
     """Generate a GraphQL Mutation operation with output based on server-side introspection.
@@ -72,7 +75,10 @@ def introspection_mutation(
     if schema is None:
         schema = service.core.schema
     # parse the correct output fields for the desired query from the schema
-    field = schema.mutation_type.fields.get(endpoint)
+    root_type = schema.mutation_type
+    if root_type is None:
+        raise ValueError("Schema does not define a mutation type.")
+    field = root_type.fields.get(endpoint)
 
     output = build_output_string_from_introspection(field)
 
@@ -88,7 +94,7 @@ def introspection_mutation(
 def introspection_subscription(
     service: GraphQLService,
     endpoint: str,
-    schema: Optional[GraphQLSchema] = None,
+    schema: GraphQLSchema | None = None,
     **kwargs,
 ) -> Any:
     """Generate a GraphQL Subscription operation with output based on server-side introspection.
@@ -109,7 +115,10 @@ def introspection_subscription(
     if schema is None:
         schema = service.core.schema
     # parse the correct output fields for the desired query from the schema
-    field = schema.subscription_type.fields.get(endpoint)
+    root_type = schema.subscription_type
+    if root_type is None:
+        raise ValueError("Schema does not define a subscription type.")
+    field = root_type.fields.get(endpoint)
 
     output = build_output_string_from_introspection(field)
 

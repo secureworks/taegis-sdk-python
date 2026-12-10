@@ -1,7 +1,6 @@
 """Taegis SDK Retry Middlewares."""
 
 from http import HTTPStatus
-from typing import Optional
 
 import backoff
 from aiohttp import ClientHandlerType, ClientRequest, ClientResponse
@@ -11,7 +10,7 @@ from taegis_sdk_python.config import get_config
 SECTION = "backoff.retry"
 
 
-def config_max_time() -> Optional[float]:
+def config_max_time() -> float | None:
     """Provide Max Time elapsed for retry.
 
     Returns
@@ -24,7 +23,7 @@ def config_max_time() -> Optional[float]:
     return config.getfloat(SECTION, "max_time", fallback=10.0)
 
 
-def config_max_tries() -> Optional[int]:
+def config_max_tries() -> int | None:
     """Provide Max Tries for retry.
 
     Returns
@@ -41,8 +40,8 @@ def config_max_tries() -> Optional[int]:
     backoff.runtime,
     predicate=lambda r: r.status == HTTPStatus.TOO_MANY_REQUESTS,
     value=lambda r: int(r.headers.get("Retry-After")),
-    max_time=config_max_time,
-    max_tries=config_max_tries,
+    max_time=config_max_time,  # ty: ignore[invalid-argument-type]
+    max_tries=config_max_tries,  # ty: ignore[invalid-argument-type]
 )
 @backoff.on_predicate(
     backoff.expo,
@@ -56,8 +55,8 @@ def config_max_tries() -> Optional[int]:
             HTTPStatus.GATEWAY_TIMEOUT,
         )
     ),
-    max_time=config_max_time,
-    max_tries=config_max_tries,
+    max_time=config_max_time,  # ty: ignore[invalid-argument-type]
+    max_tries=config_max_tries,  # ty: ignore[invalid-argument-type]
 )
 async def retry_middleware(
     req: ClientRequest, handler: ClientHandlerType
