@@ -4,7 +4,7 @@ The Taegis SDK is a Python library for interfacing with the GraphQL APIs in Taeg
 
 ## Prerequisites
 
-- Python 3.8 or higher.
+- Python 3.11 or higher.
 
 ## Authentication
 

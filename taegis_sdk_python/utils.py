@@ -9,8 +9,8 @@ from collections.abc import Callable
 from dataclasses import fields as dc_fields
 from dataclasses import is_dataclass
 from enum import Enum
-from types import NoneType
-from typing import Any
+from types import NoneType, UnionType
+from typing import Any, get_type_hints
 
 from graphql.language.ast import FieldNode
 from graphql.language.location import SourceLocation
@@ -27,11 +27,14 @@ def unwrap(t: Any) -> Any:
     """Unwarp the provided fields
 
         Example conversions:
-            Optional[str] -> str,
-            Optional[List[str]] -> str,
-            Optional[TDRUser] -> TDRUser,
-            Optional[SubjectIdentity] -> (TDRUser, Client),
-            Optional[List[List[Union[SubjectIdentity, str]]]] -> (TDRUser, Client, str)
+            str | None -> str,
+            list[str] | None -> str,
+            TDRUser | None -> TDRUser,
+            SubjectIdentity | None -> (TDRUser, Client),
+            list[list[SubjectIdentity | str]] | None -> (TDRUser, Client, str)
+
+        The legacy typing forms (Optional[...], Union[...], List[...]) are
+        still supported.
 
     Parameters
     ----------
@@ -65,7 +68,7 @@ def unwrap(t: Any) -> Any:
         log.debug(f"{t} is {origin.__name__}...")
         return unwrap(args[0])
 
-    if is_union_type(t):
+    if isinstance(t, UnionType) or is_union_type(t):
         log.debug(f"{t} is Union...")
 
         # Unwrap Optional Type
@@ -92,6 +95,15 @@ def build_output_dataclass(cls: Any, exclude_deprecated_output: bool = True) -> 
     Any
     """
     output_fields = []
+
+    # Modules using `from __future__ import annotations` store field types
+    # as strings; resolve them to real types so unwrap() can inspect them.
+    try:
+        type_hints = get_type_hints(cls)
+    except Exception:  # pylint: disable=broad-except
+        log.debug(f"Unable to resolve type hints for {cls}", exc_info=True)
+        type_hints = {}
+
     for field in dc_fields(cls):
         log.debug(f"{field=}")
         letter_case = field.metadata.get("dataclasses_json", {}).get("letter_case")
@@ -112,7 +124,7 @@ def build_output_dataclass(cls: Any, exclude_deprecated_output: bool = True) -> 
 
         output_fields.append(field_name)
 
-        type_ = unwrap(field.type)
+        type_ = unwrap(type_hints.get(field.name, field.type))
         log.debug(f"{type_=}")
 
         if is_dataclass(type_):
